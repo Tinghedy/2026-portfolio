@@ -82,9 +82,9 @@ export default function Portfolio() {
         <Reveal as="section" className={styles.section}>
           <h1 className={styles.name}>Yating Liang</h1>
           <p className={styles.bio}>
-            Hey! I'm a UI/UX designer and a sticky-note hoarder — even when I'm coding a
-            feature, I still work it out by hand first. I'm finishing a master's in Industrial Design at National Cheng Kung
-            University, focusing on research, interaction, and code. My work aims to bridge what
+            Hey! I am a UI/UX designer and an avid sticky-note user — even when I am coding a
+            feature, I still work it out by hand first. I am finishing a master's in Industrial Design at National Cheng Kung
+            University, focusing on research, interaction, and coding. My work aims to bridge what
             people need and what actually ships.
           </p>
         </Reveal>
