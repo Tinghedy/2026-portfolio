@@ -194,3 +194,56 @@
   .topBar { padding: var(--spacing-md) var(--spacing-md) 0; }
   .inner { padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl); gap: var(--spacing-md); }
 }
+
+/* ── Author highlights ──
+   <mark> in the post HTML. On wide screens the paragraph gets a margin
+   note to the right of the reading column, like Medium. */
+.prose :global(mark) {
+  background: var(--color-bg-highlight);
+  color: inherit;
+  padding: 0.1em 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (min-width: 1120px) {
+  .prose :global(:is(p, h2, h3):has(mark)) { position: relative; }
+  .prose :global(:is(p, h2, h3):has(mark))::after {
+    content: "Yating highlighted";
+    position: absolute;
+    top: 0.25em;
+    left: calc(100% + var(--spacing-xl));
+    width: 160px;
+    font: var(--type-caption);
+    color: var(--color-text-secondary);
+    pointer-events: none;
+  }
+  /* Inside the quote box the column edge is the box edge. */
+  .prose :global(blockquote :is(p, h2, h3):has(mark))::after {
+    left: calc(100% + var(--spacing-lg) + var(--spacing-xl));
+  }
+}
+
+/* Author-only floating button (logged in). */
+.hlAction {
+  position: fixed;
+  z-index: 50;
+  transform: translate(-50%, calc(-100% - var(--spacing-sm)));
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font: var(--type-caption);
+  color: var(--color-text-inverse);
+  background: var(--color-bg-inverse);
+  border: none;
+  border-radius: var(--radius-none);
+  white-space: nowrap;
+}
+.hlAction:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.hlError {
+  font: var(--type-caption);
+  color: var(--color-text-secondary);
+  margin: 0;
+}

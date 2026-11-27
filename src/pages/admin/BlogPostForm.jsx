@@ -5,6 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import { ResizableImage as Image } from "../../lib/ResizableImage";
 import Placeholder from "@tiptap/extension-placeholder";
+import Highlight from "@tiptap/extension-highlight";
 import { supabase } from "../../lib/supabase";
 import { uploadImage, deleteImageByUrl } from "../../lib/uploadImage";
 import FigmaImportModal from "../../components/admin/FigmaImportModal";
@@ -114,6 +115,8 @@ export default function BlogPostForm() {
       Link.configure({ openOnClick: false }),
       Image.configure({ inline: false, allowBase64: false }),
       Placeholder.configure({ placeholder: "Start writing…" }),
+      // Keeps the author highlights (<mark>) set on the public post page.
+      Highlight,
     ],
     content: "",
     onUpdate: ({ editor }) => {
