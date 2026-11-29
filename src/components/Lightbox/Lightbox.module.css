@@ -6,7 +6,10 @@
   margin: 0;
   padding: var(--spacing-xl) var(--spacing-lg);
   border: 0;
-  background: transparent;
+  /* The dark layer is painted on the full-screen dialog itself rather than
+     ::backdrop, so contrast checkers (axe) can see what the close button
+     sits on. Looks the same. */
+  background: var(--color-backdrop-heavy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,7 +21,7 @@
 }
 
 .dialog::backdrop {
-  background: var(--color-backdrop-heavy);
+  background: transparent;
 }
 
 .image {

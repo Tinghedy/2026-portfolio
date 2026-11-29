@@ -95,7 +95,7 @@ export function TokenTable({ names, preview, previewWidth = 72, maxWidth = 960 }
               {isAlias ? (
                 <>
                   {raw.replace(/var\((--[\w-]+)\)/g, "$1")}
-                  <span style={{ color: "var(--color-text-tertiary)" }}> → {value}</span>
+                  <span style={{ color: "var(--color-text-secondary)" }}> → {value}</span>
                 </>
               ) : (
                 value || raw || "（未定義）"

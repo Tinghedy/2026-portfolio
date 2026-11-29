@@ -13,10 +13,10 @@ const preview = {
     },
 
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: "todo"
+      // 'error': any axe violation fails the story's test (and CI).
+      // A story that needs an exception narrows it with
+      // parameters.a11y.context.exclude and says why (see MetroHomeModes).
+      test: "error"
     }
   },
 

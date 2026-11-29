@@ -76,6 +76,8 @@ export default function Navbar() {
       <div
         className={`${styles.overlay} ${menuOpen ? styles.overlayOpen : ""}`}
         aria-hidden={!menuOpen}
+        // inert: closed menu links must not take keyboard focus
+        inert={!menuOpen}
       >
         <ul className={styles.overlayLinks}>
           {navLinks.map(({ to, label, end }) => (

@@ -1,4 +1,5 @@
 import { TokenTable, Section, useTokenDefs, pick, monoStyle } from "./tokenUtils";
+import { FIGMA, figmaDesign } from "./figmaDesign";
 
 /**
  * Typography tokens (T1–T7), read live from public/tokens.css.
@@ -112,7 +113,7 @@ function Roles() {
             </div>
             <div style={{ font: "var(--type-caption)", color: "var(--color-text-secondary)" }}>
               {use}
-              <div style={{ ...monoStyle, color: "var(--color-text-tertiary)", marginTop: 4, overflowWrap: "anywhere" }}>
+              <div style={{ ...monoStyle, color: "var(--color-text-secondary)", marginTop: 4, overflowWrap: "anywhere" }}>
                 {(defs.get(font) ?? "").replace(/var\((--[\w-]+)\)/g, "$1")}
               </div>
             </div>
@@ -138,6 +139,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "padded",
+    design: figmaDesign(FIGMA.type),
     docs: {
       description: {
         component:

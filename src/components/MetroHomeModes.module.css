@@ -110,7 +110,7 @@
 .hint {
   margin: 0;
   font-size: max(12px, calc(16 * var(--u)));
-  color: #7d8a99;
+  color: var(--color-text-secondary); /* site hint, not part of the app design; ≥ 4.5:1 */
 }
 
 /* ── Phones ── */
