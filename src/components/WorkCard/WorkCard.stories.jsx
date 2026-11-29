@@ -1,5 +1,6 @@
 import { flip } from "../../motion/flip";
 import WorkCard from "./WorkCard";
+import { FIGMA, figmaDesign } from "../../foundations/figmaDesign";
 
 // Id with an entry in HoverPlayCard/scripts.js, so the card plays its script.
 const METROSENSE_ID = "59910d0d-63aa-4754-a6a5-c48079f927db";
@@ -9,6 +10,11 @@ const meta = {
   component: WorkCard,
   tags: ["autodocs"],
   parameters: {
+    // Figma component set "Work Card": one sub-tab per State variant
+    design: [
+      figmaDesign(FIGMA.workCardDefault, "State=Default"),
+      figmaDesign(FIGMA.workCardHover, "State=Hover"),
+    ],
     docs: {
       description: {
         component:

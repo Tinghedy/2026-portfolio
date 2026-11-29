@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { TokenTable, Section, useTokenDefs, pick, swatch, bar } from "./tokenUtils";
+import { FIGMA, figmaDesign } from "./figmaDesign";
 
 /**
  * Colour, spacing, layout, radius and motion tokens from public/tokens.css.
@@ -45,6 +46,7 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "padded",
+    design: figmaDesign(FIGMA.styleC),
     docs: {
       description: {
         component:
@@ -57,6 +59,7 @@ export default meta;
 
 export const Colors = {
   name: "色彩",
+  parameters: { design: figmaDesign(FIGMA.color) },
   render: () => (
     <>
       <Section title="Semantic · 背景（三層，全站冷灰 C4）">
@@ -80,6 +83,7 @@ export const Colors = {
 
 export const Spacing = {
   name: "間距",
+  parameters: { design: figmaDesign(FIGMA.gridMotion) },
   render: () => (
     <Section title="8px 方格" note="--grid-unit 是倍數：calc(var(--grid-unit) * 3px) = 24px。">
       <Group prefixes={["--spacing-"]} preview={bar} />
@@ -98,6 +102,7 @@ export const Layout = {
 
 export const Radius = {
   name: "圓角（S1）",
+  parameters: { design: figmaDesign(FIGMA.gridMotion) },
   render: () => (
     <Section title="直角是唯一值" note="例外要新增 token，不在元件裡寫數字。目前唯一的例外是自訂游標（圓形）。">
       <Group
@@ -110,6 +115,7 @@ export const Radius = {
 
 export const Motion = {
   name: "動態",
+  parameters: { design: figmaDesign(FIGMA.gridMotion) },
   render: () => (
     <Section title="時長與曲線" note="--stagger：列表進場每項錯開 60ms，最多 8 步（M1）。">
       <Group prefixes={["--duration-", "--ease-", "--stagger"]} preview={(name) => (name === "--stagger" ? null : <MotionDot name={name} />)} />
