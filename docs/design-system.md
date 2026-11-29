@@ -5,6 +5,8 @@
 
 - **來源**：Figma 檔 `x2xfHe6kMY0IHgoM4WfbYq`，頁面「01 Design system」，frame「C — Light Grey × Blue（定案）」（node `59:2`）；作品卡片元件組 Work Card（node `60:44`）。
 - **Token 檔**：[`public/tokens.css`](../public/tokens.css)。變數名稱就是 Figma 變數的 WEB code syntax（例如 Figma `color/accent` → `var(--color-accent)`）。
+- **Figma 變數**（2026-11-29 與 `tokens.css` 同步）：集合 Primitives、Color、Spacing、Radius、Motion、Layout、Typography，每個變數的 WEB code syntax 都指向對應的 CSS 變數；文字角色是 18 個文字樣式 `type/*`（字體、字級綁定 Typography 變數）。Figma 的文字樣式用 Noto Sans TC，跟網站目前實際顯示的一致。待決定：Figma `grey/500`（`#9BA1AA`）在程式碼沒有對應，程式碼的 neutral-400 是 `#8D939C`（已另建 `grey/400`）。
+- **Storybook**：`npm run storybook`；上線版在網站的 `/storybook/`。每個 story 也是測試（render、互動、無障礙），CI 每次 push／PR 都會跑。
 - **誰在讀它**：主站（`index.html` 用 `<link>` 載入）、首頁開場動畫 iframe（`public/hero.html`）、GSAP（`src/motion/tokens.js` 在執行時讀 CSS 變數）。**值只改 `tokens.css` 一個地方**，CSS 與 JS 會一起跟著變。
 - 舊的 Style A（Block & Grid）、Style B（Grey Light）仍在 Figma 同一頁，但不再沿用它們的 token。
 
