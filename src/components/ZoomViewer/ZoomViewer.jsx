@@ -185,7 +185,8 @@ export default function ZoomViewer({ canvasWidth, canvasHeight, maxZoom = 5, lab
 
   return (
     <div ref={viewRef} className={`${styles.viewer} ${className}`} role="region" aria-label={label}>
-      <div ref={scrollRef} className={styles.scroll}>
+      {/* tabIndex: keyboard users can focus the canvas and scroll it with the arrow keys */}
+      <div ref={scrollRef} className={styles.scroll} tabIndex={0}>
         <div ref={wrapRef} className={styles.wrap}>
           <div
             ref={canvasRef}

@@ -1,3 +1,4 @@
+import { expect } from "storybook/test";
 import Label from "./Label";
 
 const meta = {
@@ -13,12 +14,36 @@ const meta = {
     },
   },
   argTypes: {
-    variant: { control: "inline-radio", options: ["plain", "outline", "fill", "solid"] },
+    variant: {
+      control: "inline-radio",
+      options: ["plain", "outline", "fill", "solid"],
+      description: "plain：日期、年份｜outline：內容標籤｜fill：案例頁標題上方｜solid：封面 badge",
+      table: { defaultValue: { summary: "plain" } },
+    },
+    size: {
+      control: "inline-radio",
+      options: ["md", "lg"],
+      description: "md = `--label-font`（mono 11px 粗體大寫）；lg = `--label-font-lg`（mono 14px）",
+      table: { defaultValue: { summary: "md" } },
+    },
+    as: {
+      control: "text",
+      description: "要輸出的 HTML 標籤，例如日期用 `time`、清單裡用 `li`。",
+      table: { defaultValue: { summary: "span" } },
+    },
+    wrap: { control: "boolean", description: "允許換行（預設單行）。", table: { defaultValue: { summary: "false" } } },
+    children: { control: "text", description: "標籤文字。" },
   },
 };
 export default meta;
 
-export const Plain = { args: { variant: "plain", children: "2026-11-24" } };
+export const Plain = {
+  args: { variant: "plain", as: "time", children: "2026-11-24" },
+  play: async ({ canvasElement }) => {
+    // `as` changes the element: dates are real <time> elements
+    await expect(canvasElement.querySelector("time")).toHaveTextContent("2026-11-24");
+  },
+};
 export const Outline = { args: { variant: "outline", children: "Research" } };
 export const FillLarge = { name: "Fill · lg（案例頁標題上方）", args: { variant: "fill", size: "lg", children: "UI/UX" } };
 export const Solid = { args: { variant: "solid", children: "Young Ones Awards — UX" } };
@@ -34,4 +59,10 @@ export const AllVariants = {
       <Label variant="solid">UI/UX</Label>
     </div>
   ),
+};
+
+export const LongWrap = {
+  name: "長文字 · wrap",
+  args: { variant: "solid", wrap: true, children: "2025 Taipei Metro Hackathon — First Place & Acer Award" },
+  decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],
 };

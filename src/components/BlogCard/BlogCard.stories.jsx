@@ -1,3 +1,4 @@
+import { expect, userEvent, waitFor } from "storybook/test";
 import BlogCard from "./BlogCard";
 
 const meta = {
@@ -12,6 +13,12 @@ const meta = {
       },
     },
   },
+  argTypes: {
+    post: {
+      description: "文章資料：`slug`（連結）、`title`、選填 `date`、`summary`、`tags`。",
+      table: { type: { summary: "{ slug, title, date?, summary?, tags? }" } },
+    },
+  },
   decorators: [
     (Story) => (
       <div style={{ width: 360 }}>
@@ -23,6 +30,12 @@ const meta = {
 export default meta;
 
 export const Default = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link")).toHaveAttribute("href", "/blog/miryoku-ai-imageboard");
+    await expect(canvas.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(canvas.getByText("2026-03-14").tagName).toBe("TIME");
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(4);
+  },
   args: {
     post: {
       slug: "miryoku-ai-imageboard",
@@ -37,6 +50,10 @@ export const Default = {
 
 export const TitleOnly = {
   name: "只有標題",
+  play: async ({ canvasElement }) => {
+    // Optional parts are left out, not rendered empty
+    await expect(canvasElement.querySelector("time, p, ul")).toBeNull();
+  },
   args: { post: { slug: "untitled", title: "2026 Prompt Engineering 的 AI 產圖實錄" } },
 };
 
@@ -51,5 +68,17 @@ export const LongSummary = {
         "這段期間正好是源源的口卡 2.0 上架期間，這篇文章我會分享到我所使用到的 AI 工具跟使用流程，從找參考、寫 prompt、挑圖到後製，每一步遇到的問題和解法都會寫下來，最後也整理成一份可以直接套用的清單。",
       tags: ["Blog", "AI"],
     },
+  },
+};
+
+/** 鍵盤 Tab 進來：2px 主色外框（焦點框是主色的用途之一，C3）。滑鼠 hover 則是 1px 黑框。 */
+export const KeyboardFocus = {
+  name: "鍵盤 focus",
+  args: Default.args,
+  play: async ({ canvas }) => {
+    const card = canvas.getByRole("link");
+    await userEvent.tab();
+    await expect(card).toHaveFocus();
+    await waitFor(() => expect(card).toHaveStyle({ outlineColor: "rgb(16, 67, 229)", outlineStyle: "solid" }));
   },
 };
