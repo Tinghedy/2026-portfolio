@@ -2,7 +2,7 @@ import { expect } from "storybook/test";
 import CoverTag, { DEFAULT_TAG_COLOR } from "./CoverTag";
 
 const meta = {
-  title: "Components/CoverTag（封面 badge）",
+  title: "Components/CoverTag",
   component: CoverTag,
   tags: ["autodocs"],
   parameters: {

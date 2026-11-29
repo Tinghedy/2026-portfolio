@@ -2,7 +2,7 @@ import { expect, userEvent, waitFor } from "storybook/test";
 import CursorTooltip from "./CursorTooltip";
 
 const meta = {
-  title: "Components/CursorTooltip（游標提示）",
+  title: "Components/CursorTooltip",
   component: CursorTooltip,
   tags: ["autodocs"],
   parameters: {

@@ -1,0 +1,30 @@
+# Every push and pull request: run all story tests (render, interactions,
+# a11y) and make sure Storybook builds. The built Storybook is deployed by
+# Vercel together with the site, at /storybook (see vercel.json).
+name: Storybook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: storybook-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Story tests (render + play + a11y)
+        run: npx vitest --project storybook --run
+      - name: Build Storybook
+        run: npm run build-storybook -- --quiet
