@@ -51,6 +51,7 @@
     "globals": "^17.4.0",
     "playwright": "latest",
     "prop-types": "latest",
+    "remark-gfm": "^4.0.1",
     "storybook": "^10.6.7",
     "vite": "^8.0.4",
     "vitest": "latest"

@@ -18,6 +18,9 @@ const viewports = {
 const preview = {
   parameters: {
     viewport: { options: viewports },
+    options: {
+      storySort: { order: ["Introduction", "Foundations", ["Tokens", "Typography"], "Components", "Case Study"] },
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,

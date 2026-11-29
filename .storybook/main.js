@@ -1,3 +1,5 @@
+import remarkGfm from "remark-gfm";
+
 /** @type { import('@storybook/react-vite').StorybookConfig } */
 const config = {
   "stories": [
@@ -8,7 +10,11 @@ const config = {
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs",
+    {
+      // GitHub-flavoured Markdown (tables) in .mdx docs pages
+      name: "@storybook/addon-docs",
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
     "@storybook/addon-mcp",
     // "Design" tab: shows the story's Figma frame (parameters.design)
     "@storybook/addon-designs"
