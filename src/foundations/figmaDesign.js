@@ -8,9 +8,9 @@
  * The embed needs a browser signed in to a Figma account that can open
  * the file (it's private).
  */
-const FILE_URL = "https://www.figma.com/design/x2xfHe6kMY0IHgoM4WfbYq/2026_-Portfolio";
+const FIGMA_FILE_URL = "https://www.figma.com/design/x2xfHe6kMY0IHgoM4WfbYq/2026_-Portfolio";
 
-/** Node ids in Figma page "01 Design system" (frame "C — Light Grey × Blue（定案）"). */
+/** Node ids (any page works too: figmaDesign("133:58")). Design system page "01 Design system" (frame "C — Light Grey × Blue（定案）"). */
 export const FIGMA = {
   styleC: "59:2",
   color: "59:7",
@@ -25,7 +25,7 @@ export const FIGMA = {
 export function figmaDesign(nodeId, name) {
   return {
     type: "figma",
-    url: `${FILE_URL}?node-id=${nodeId.replace(":", "-")}`,
+    url: `${FIGMA_FILE_URL}?node-id=${nodeId.replace(":", "-")}`,
     ...(name && { name }),
   };
 }
