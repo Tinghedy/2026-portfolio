@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { gsap, getMotion, prefersReducedMotion } from "../../motion/tokens";
+import { gsap } from "../../motion/tokens";
 
 export default function Cursor() {
   useEffect(() => {
@@ -9,25 +9,24 @@ export default function Cursor() {
     const cursor = document.querySelector(".cursor");
     if (!cursor) return;
 
-    // GSAP-driven position tracking with lag (none under reduced motion)
-    const m = getMotion();
+    // 直接跟著滑鼠，不加延遲（之前用 tween 追，圈圈會在游標後面晃）
+    const setX = gsap.quickSetter(cursor, "x", "px");
+    const setY = gsap.quickSetter(cursor, "y", "px");
     const onMouseMove = (e) => {
-      gsap.to(cursor, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: prefersReducedMotion() ? 0 : m.duration.base,
-        ease: m.ease.focus,
-        overwrite: "auto",
-      });
+      setX(e.clientX);
+      setY(e.clientY);
     };
 
     // Event delegation — covers elements rendered by any route
     const isTarget = (el) => el.closest("a, button, [class*='card']");
 
+    // 滑進 iframe（首頁 hero）後，外層收不到 mousemove，圈圈會卡在邊上：先藏起來
     const onMouseOver = (e) => {
+      if (e.target.tagName === "IFRAME") cursor.style.visibility = "hidden";
       if (isTarget(e.target)) cursor.classList.add("is-hover");
     };
     const onMouseOut = (e) => {
+      if (e.target.tagName === "IFRAME") cursor.style.visibility = "";
       if (isTarget(e.target)) cursor.classList.remove("is-hover");
     };
 

@@ -25,6 +25,7 @@
 }
 
 .logo {
+  display: inline-block; /* 讓 GSAP 的 scale 生效 */
   font: var(--nav-logo-font);
   letter-spacing: var(--tracking-wide);
   text-decoration: none;

@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { gsap, getMotion, prefersReducedMotion } from "../../motion/tokens";
 import styles from "./Navbar.module.css";
 
 const navLinks = [
@@ -16,12 +17,37 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
+  const innerRef = useRef(null);
+  const logoRef = useRef(null);
+
+  // 往下捲過一點點：整條變矮、logo 縮小、底色淡入（底色在 .scrolled 的 CSS）。
+  // 捲回最上面就倒著播回原樣。
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+    const m = getMotion();
+    const reduced = prefersReducedMotion();
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { duration: reduced ? 0 : m.duration.focus, ease: m.ease.focus },
+    });
+    tl.to(innerRef.current, { paddingTop: 8, paddingBottom: 8 }, 0)
+      .to(logoRef.current, { scale: 0.8, transformOrigin: "left center" }, 0);
+
+    // 直接聽 window 捲動：Navbar 比 ScrollSmoother 早建立，ScrollTrigger 在這裡收不到
+    let on = false;
+    const onScroll = () => {
+      const next = window.scrollY > 40;
+      if (next === on) return;
+      on = next;
+      setScrolled(next);
+      if (next) tl.play();
+      else tl.reverse();
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      tl.kill();
+    };
   }, []);
 
   // Close menu on route change (also back/forward). Adjusting state during
@@ -48,8 +74,8 @@ export default function Navbar() {
 
   return (
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
-      <nav className={styles.inner}>
-        <NavLink to="/" className={styles.logo} end>
+      <nav ref={innerRef} className={styles.inner}>
+        <NavLink ref={logoRef} to="/" className={styles.logo} end>
           YT
         </NavLink>
 
