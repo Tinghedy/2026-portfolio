@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { expect, fn, userEvent, waitFor } from "storybook/test";
 import Lightbox from "./Lightbox";
 
 const IMAGE = {
@@ -21,13 +22,32 @@ const meta = {
   },
   argTypes: {
     image: { control: "object" },
-    onClose: { action: "close" },
+    onClose: { description: "對話框關閉時呼叫（Esc、關閉鈕、點背景）。" },
   },
+  args: { onClose: fn() },
 };
 export default meta;
 
 /** Click the thumbnail to open; Esc, the button or the backdrop closes it. */
 export const Interactive = {
+  play: async ({ canvas, args, step }) => {
+    const ctx = {};
+    await step("點縮圖打開", async () => {
+      await userEvent.click(canvas.getByRole("img", { name: "開啟大圖" }));
+      const dialog = await canvas.findByRole("dialog", { name: IMAGE.alt });
+      await expect(dialog).toHaveAttribute("open");
+      ctx.dialog = dialog;
+      // autoFocus: keyboard users land on the close button
+      await expect(canvas.getByRole("button", { name: "關閉" })).toHaveFocus();
+    });
+    // Esc is the browser's own <dialog> behaviour; synthetic key events
+    // can't trigger it, so the test closes with the button.
+    await step("關閉鈕關閉", async () => {
+      await userEvent.click(canvas.getByRole("button", { name: "關閉" }));
+      await waitFor(() => expect(ctx.dialog).not.toHaveAttribute("open"));
+      await expect(args.onClose).toHaveBeenCalled();
+    });
+  },
   render: (args) => {
     const [image, setImage] = useState(null);
     return (
@@ -48,5 +68,19 @@ export const Interactive = {
 };
 
 export const Open = {
+  name: "打開",
   args: { image: IMAGE },
+  play: async ({ canvas, args }) => {
+    await expect(canvas.getByRole("dialog")).toHaveAttribute("open");
+    await userEvent.click(canvas.getByRole("button", { name: "關閉" }));
+    await expect(args.onClose).toHaveBeenCalled();
+  },
+};
+
+export const Closed = {
+  name: "關閉（image = null）",
+  args: { image: null },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("dialog", { hidden: true })).not.toHaveAttribute("open");
+  },
 };

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../contexts/AuthContext";
 import styles from "./Login.module.css";
+import Icon from "../../components/Icon/Icon";
 
 export default function Login() {
   const { session } = useAuth();
@@ -85,7 +86,7 @@ export default function Login() {
           className={styles.link}
           onClick={() => switchMode(mode === "forgot" ? "login" : "forgot")}
         >
-          {mode === "forgot" ? "← 回到登入" : "忘記密碼？"}
+          {mode === "forgot" ? <><Icon name="arrow-left" /> 回到登入</> : "忘記密碼？"}
         </button>
       </div>
     </div>

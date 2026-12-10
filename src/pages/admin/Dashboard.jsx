@@ -17,6 +17,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { supabase } from "../../lib/supabase";
 import { deleteImageByUrl } from "../../lib/uploadImage";
 import styles from "./Dashboard.module.css";
+import Icon from "../../components/Icon/Icon";
 
 // ── Sortable card ────────────────────────────────────────────────────────────
 
@@ -168,7 +169,7 @@ export default function Dashboard() {
             aria-haspopup="listbox"
             aria-expanded={showDropdown}
           >
-            Works <span className={styles.dropdownCaret}>▾</span>
+            Works <span className={styles.dropdownCaret}><Icon name="chevron-down" /></span>
           </button>
           {showDropdown && (
             <>

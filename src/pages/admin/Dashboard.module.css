@@ -1,7 +1,7 @@
 .page {
-  max-width: 1100px;
+  max-width: var(--layout-max);   /* same frame as the public pages (#1) */
   margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+  padding: 32px var(--layout-gutter) 64px;
   min-height: 100vh;
 }
 
@@ -10,8 +10,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
-  gap: 1rem;
+  margin-bottom: 32px;
+  gap: 16px;
 }
 
 /* ── Section dropdown ── */
@@ -20,9 +20,9 @@
 }
 
 .dropdownTrigger {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
   font-family: inherit;
   background: none;
   border: none;
@@ -30,14 +30,14 @@
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 4px;
   color: inherit;
 }
 
 .dropdownCaret {
-  font-size: 0.9rem;
-  opacity: 0.45;
-  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--weight-regular);
 }
 
 .dropdownBackdrop {
@@ -51,89 +51,87 @@
   top: calc(100% + 6px);
   left: 0;
   z-index: 10;
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  background: var(--color-bg-raised);
+  border: 0;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-float);
   list-style: none;
   margin: 0;
-  padding: 0.3rem;
+  padding: 4px;
   min-width: 140px;
 }
 
 .dropdownItem {
-  padding: 0.55rem 0.85rem;
-  border-radius: 4px;
-  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-none);
+  font-size: var(--text-base);
   cursor: pointer;
-  transition: background 0.12s;
 }
-.dropdownItem:hover { background: #f5f5f5; }
+.dropdownItem:hover { background: var(--color-bg-surface-strong); }
 
 .dropdownItemActive {
-  font-weight: 600;
-  background: #f0f0f0;
+  font-weight: var(--weight-medium);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
 }
 
 .headerActions {
   display: flex;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .btnBlog {
-  padding: 0.6rem 1.25rem;
-  font-size: 0.9rem;
+  padding: 8px 20px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  background: none;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 0;
+  border-radius: var(--radius-none);
   cursor: pointer;
   min-height: 44px;
-  transition: border-color 0.2s;
+  background: var(--color-bg-surface-strong);
 }
-.btnBlog:hover { border-color: #111; }
+.btnBlog:hover { background: var(--color-bg-surface); }
 
 .btnNew {
-  padding: 0.6rem 1.25rem;
-  font-size: 0.9rem;
+  padding: 8px 20px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  font-weight: 600;
-  background: #111;
-  color: #fff;
+  font-weight: var(--weight-semibold);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-none);
   cursor: pointer;
   min-height: 44px;
-  transition: opacity 0.2s;
+  transition: opacity var(--duration-base) var(--ease-focus);
 }
 .btnNew:hover { opacity: 0.75; }
 
 .btnSignOut {
-  padding: 0.6rem 1.25rem;
-  font-size: 0.9rem;
+  padding: 8px 20px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  background: none;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 0;
+  border-radius: var(--radius-none);
   cursor: pointer;
   min-height: 44px;
-  transition: border-color 0.2s;
+  background: var(--color-bg-surface-strong);
 }
-.btnSignOut:hover { border-color: #111; }
+.btnSignOut:hover { background: var(--color-bg-surface); }
 
 /* ── Grid ── */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 /* ── Card ── */
 .card {
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border: 0;
+  border-radius: var(--radius-none);
   overflow: hidden;
-  background: #fff;
+  background: var(--color-bg-surface);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -144,18 +142,18 @@
   top: 8px;
   left: 8px;
   z-index: 1;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  background: var(--color-bg-nav-scrolled);
+  border: 0;
+  border-radius: var(--radius-none);
   width: 32px;
   height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: var(--text-base);
   cursor: grab;
   touch-action: none;
-  color: #555;
+  color: var(--color-text-secondary);
 }
 .dragHandle:active { cursor: grabbing; }
 
@@ -169,74 +167,75 @@
 .coverPlaceholder {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #f0f0f0;
+  background: var(--color-bg-surface-strong);
 }
 
 .cardBody {
-  padding: 1rem;
+  padding: 16px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 4px;
 }
 
 .year {
-  font-size: 0.75rem;
-  opacity: 0.5;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
   letter-spacing: 0.05em;
 }
 
 .cardTitle {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
   margin: 0;
   line-height: 1.3;
 }
 
 .tags {
   list-style: none;
-  margin: 0.25rem 0 0;
+  margin: 4px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 8px;
 }
 
 .tag {
-  font-size: 0.7rem;
-  border: 1px solid #ccc;
-  padding: 0.15rem 0.5rem;
-  border-radius: 2px;
-  opacity: 0.7;
+  font-size: var(--text-xs);
+  border: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-none);
+  color: var(--color-text-secondary);
 }
 
 .cardActions {
   display: flex;
-  border-top: 1px solid #f0f0f0;
+  border-top: 0;
 }
 
 .btnEdit,
 .btnDelete {
   flex: 1;
-  padding: 0.75rem;
-  font-size: 0.85rem;
+  padding: 12px;
+  font-size: var(--text-sm);
   font-family: inherit;
   background: none;
   border: none;
   cursor: pointer;
   min-height: 44px;
-  transition: background 0.15s;
 }
 
-.btnEdit:hover { background: #f8f8f8; }
-.btnDelete { color: #c00; }
-.btnDelete:hover { background: #fff5f5; }
-.btnEdit + .btnDelete { border-left: 1px solid #f0f0f0; }
+.btnEdit:hover { background: var(--color-bg-surface-strong); }
+.btnDelete { color: var(--color-text-primary); }
+.btnDelete:hover { background: var(--color-bg-surface-strong); }
+.btnEdit + .btnDelete { border-left: 0;
+  background: var(--color-bg-surface-strong);
+}
 
 /* ── Empty state ── */
 .empty {
-  opacity: 0.45;
-  margin-top: 4rem;
+  color: var(--color-text-secondary);
+  margin-top: 64px;
   text-align: center;
 }
 
@@ -244,59 +243,64 @@
 .dialogOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--color-backdrop);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 200;
-  padding: 1.5rem;
+  padding: 24px;
 }
 
 .dialog {
-  background: #fff;
-  border-radius: 8px;
-  padding: 2rem;
+  background: var(--color-bg-raised);
+  border-radius: var(--radius-none);
+  padding: 32px;
   max-width: 360px;
   width: 100%;
 }
 
 .dialogText {
-  font-size: 1rem;
+  font-size: var(--text-base);
   line-height: 1.6;
-  margin: 0 0 1.5rem;
+  margin: 0 0 24px;
 }
 
 .dialogSub {
-  font-size: 0.85rem;
-  opacity: 0.55;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
 }
 
 .dialogActions {
   display: flex;
-  gap: 0.75rem;
+  gap: 12px;
   justify-content: flex-end;
 }
 
+.btnCancel:hover { background: var(--color-bg-surface); }
 .btnCancel {
-  padding: 0.7rem 1.25rem;
-  font-size: 0.9rem;
+  padding: 12px 20px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  background: none;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 0;
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  min-height: 44px;
+  background: var(--color-bg-surface-strong);
+}
+
+.btnConfirmDelete {
+  padding: 12px 20px;
+  font-size: var(--text-sm);
+  font-family: inherit;
+  font-weight: var(--weight-semibold);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  border: none;
+  border-radius: var(--radius-none);
   cursor: pointer;
   min-height: 44px;
 }
 
-.btnConfirmDelete {
-  padding: 0.7rem 1.25rem;
-  font-size: 0.9rem;
-  font-family: inherit;
-  font-weight: 600;
-  background: #c00;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  min-height: 44px;
+@media (max-width: 768px) {
+  .page { padding-inline: var(--layout-gutter-mobile); }
 }

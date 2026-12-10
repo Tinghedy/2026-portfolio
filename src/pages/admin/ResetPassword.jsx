@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../contexts/AuthContext";
 import styles from "./Login.module.css";
+import Icon from "../../components/Icon/Icon";
 
 const MIN_LENGTH = 8;
 
@@ -56,7 +57,7 @@ export default function ResetPassword() {
           <p className={styles.hint}>
             {linkError || "重設密碼的連結只能用一次，而且有時效。"}請回登入頁按「忘記密碼？」重新寄一封。
           </p>
-          <Link to="/admin" className={styles.link}>← 回到登入</Link>
+          <Link to="/admin" className={styles.link}><Icon name="arrow-left" /> 回到登入</Link>
         </div>
       </div>
     );

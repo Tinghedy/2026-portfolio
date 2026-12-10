@@ -15,12 +15,23 @@ const meta = {
   },
   argTypes: {
     script: {
+      description: "劇本（scripts.js 的一項）。沒有劇本就只顯示封面。",
       control: "select",
       options: ["none", ...Object.keys(SCRIPTS)],
       mapping: { none: null, ...SCRIPTS },
     },
-    mode: { control: "inline-radio", options: ["loop", "once"] },
-    children: { control: false },
+    mode: {
+      control: "inline-radio",
+      options: ["loop", "once"],
+      description: "loop：播完停 2 秒再重播｜once：播到 done 就停。",
+      table: { defaultValue: { summary: "loop" } },
+    },
+    active: { description: "true = 播放；false = 暫停、淡出、回到開頭。", table: { defaultValue: { summary: "false" } } },
+    waitForFocus: {
+      description: "開始播放前先等 `--duration-focus`（550ms），讓封面對焦動畫先跑完。",
+      table: { defaultValue: { summary: "false" } },
+    },
+    children: { control: false, description: "封面圖層（img／video）。" },
   },
   args: {
     active: true,

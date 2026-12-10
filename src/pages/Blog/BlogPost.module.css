@@ -1,74 +1,75 @@
-/* Blog post — Style C tokens (see docs/design-system.md).
-   Same article layout as Works/WorkDetail.module.css. */
+/* Blog post — same --article-* text roles as the case study page
+   (WorkDetail.module.css). Date and tags are <Label>.
+   No cover: Blog posts never show a hero image. */
 
-/* ── Page ── */
+/* ── Page ──
+   Long text → 3+9 (CHAIN_TASTE #2) inside the shared page frame (#1):
+   Back sits in the left 3 columns, the post in the right 9, capped at
+   the reading width. */
 .page {
   min-height: 100vh;
-  padding-top: calc(var(--grid-unit) * 10px); /* 80px: below fixed navbar */
+  padding-top: var(--layout-nav-clearance);
+  padding-bottom: var(--spacing-3xl);
   background: var(--color-bg-page);
   color: var(--color-text-primary);
 }
 
-.stateText {
-  color: var(--color-text-secondary);
-  font-size: 0.9rem;
-  padding: var(--spacing-2xl) var(--spacing-lg);
-  text-align: center;
+.frame {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--layout-gap-x);
+  align-items: start;
 }
 
-/* ── Top bar ── */
-.topBar {
-  max-width: 864px;
+.stateText {
+  font: var(--type-caption);
+  color: var(--color-text-secondary);
+  max-width: var(--layout-max);
   margin: 0 auto;
-  padding: var(--spacing-lg) var(--spacing-lg) 0;
+  padding: 0 var(--layout-gutter);
+}
+
+/* ── Left column: Back ── */
+.topBar {
+  grid-column: 1 / 4;
+  position: sticky;
+  top: var(--layout-nav-clearance);
+}
+
+/* the not-found state has no frame: give the bar the frame itself */
+.page > .topBar {
+  max-width: var(--layout-max);
+  margin: 0 auto var(--spacing-md);
+  padding: 0 var(--layout-gutter);
+  position: static;
 }
 
 .back {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: var(--spacing-sm);
+  min-height: 40px;
+  font: var(--article-meta-font);
   text-decoration: none;
   background: none;
   border: none;
   padding: 0;
   color: var(--color-text-secondary);
-  transition: color var(--duration-base) var(--ease-focus);
 }
-.back:hover { color: var(--color-accent-strong); }
-.back:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: var(--spacing-xs);
-}
+.back:hover { color: var(--color-text-primary); }
 
 .backBottom {
   align-self: flex-start;
   margin-top: var(--spacing-xl);
 }
 
-/* ── Hero ── */
-.hero {
-  max-width: 1600px;
-  margin: var(--spacing-lg) auto 0;
-  padding: 0 var(--spacing-gutter);
-}
-
-.heroMedia {
-  width: 100%;
-  max-height: 75vh;
-  object-fit: cover;
-  display: block;
-  background: var(--color-bg-surface);
-}
-
-/* ── Inner content ── */
+/* ── Right column: the post ── */
 .inner {
-  max-width: 864px;
-  margin: 0 auto;
-  padding: var(--spacing-2xl) var(--spacing-lg) calc(var(--grid-unit) * 16px);
+  grid-column: 4 / -1;
+  max-width: var(--layout-reading);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
@@ -82,14 +83,6 @@
   gap: var(--spacing-sm) var(--spacing-md);
 }
 
-.date {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
 .tags {
   list-style: none;
   margin: 0;
@@ -99,49 +92,43 @@
   gap: var(--spacing-xs);
 }
 
-.tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border: 1px solid var(--color-border-hairline);
-  border-radius: var(--radius-none);
-  padding: 2px var(--spacing-sm);
-  color: var(--color-text-secondary);
-}
-
 /* ── Title ── */
 .title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font: var(--article-title-font);
+  letter-spacing: var(--article-title-tracking);
   margin: 0;
   color: var(--color-text-primary);
+}
+
+.title { text-wrap: balance; }
+
+@media (min-width: 640px) {
+  .title { font: var(--article-title-font-md); }
+}
+
+@media (min-width: 768px) {
+  .title { font: var(--article-title-font-lg); }
 }
 
 /* ── Prose ── */
 .prose {
   margin-top: var(--spacing-md);
-  font-size: 1rem;
-  line-height: 1.85;
+  font: var(--article-body-font);
   color: var(--color-text-primary);
 }
 
+/* (body is 14px at every width — see --article-body-font) */
+
 .prose :global(h2) {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font: var(--article-h2-font-lg);
+  letter-spacing: var(--article-h2-tracking);
   color: var(--color-text-primary);
-  letter-spacing: -0.01em;
   margin: var(--spacing-2xl) 0 var(--spacing-md);
 }
 .prose :global(h2:first-child) { margin-top: 0; }
 
 .prose :global(h3) {
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font: var(--article-h3-font);
   color: var(--color-text-primary);
   margin: var(--spacing-xl) 0 var(--spacing-sm);
 }
@@ -166,24 +153,116 @@
 
 .prose :global(strong) {
   color: var(--color-text-primary);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .prose :global(em) {
   color: var(--color-text-secondary);
 }
 
+/* Natural size up to the column width, centred (same rule as the case
+   page), so small figures are not upscaled into blur. */
 .prose :global(img) {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   display: block;
-  margin: var(--spacing-xl) 0;
+  margin: var(--spacing-xl) auto;
+  background: var(--color-bg-surface);
   border-radius: var(--radius-none);
 }
 
+/* Caption: a <p> right after an image whose only content is <em>.
+   Same role as the case page caption (--article-caption-font). */
+.prose :global(:is(img, p:has(> img:only-child)) + p:has(> em:only-child)) {
+  margin-top: calc(-1 * var(--spacing-xl) + var(--spacing-sm)); /* 8px under the image */
+  margin-bottom: var(--spacing-xl);
+  font: var(--article-caption-font);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.prose :global(:is(img, p:has(> img:only-child)) + p > em:only-child) {
+  font-style: normal;
+}
+
+/* Quote box: TL;DR, prompt examples */
+.prose :global(blockquote) {
+  margin: var(--spacing-lg) 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-bg-surface);   /* a surface step, no side rule (#17) */
+  color: var(--color-text-primary);
+}
+.prose :global(blockquote ul),
+.prose :global(blockquote ol) { margin-bottom: 0; }
+.prose :global(li > p) { margin: 0; }
+
+/* Divider: body ↔ end matter. Space, not a line (#17: groups are
+   separated by surface or space, never a rule). */
+.prose :global(hr) {
+  height: 0;
+  border: 0;
+  margin: var(--spacing-2xl) 0;
+}
+.prose :global(hr + h2) { margin-top: 0; }
+
 /* ── Mobile ── */
-@media (max-width: 600px) {
-  .topBar { padding: var(--spacing-md) var(--spacing-md) 0; }
-  .hero { padding: 0 var(--spacing-md); }
-  .inner { padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl); gap: var(--spacing-md); }
+@media (max-width: 768px) {
+  .frame,
+  .stateText,
+  .page > .topBar { padding: 0 var(--layout-gutter-mobile); }
+  .topBar { grid-column: 1 / -1; position: static; margin-bottom: var(--spacing-md); }
+  .inner { grid-column: 1 / -1; gap: var(--spacing-md); }
+}
+
+/* ── Author highlights ──
+   <mark> in the post HTML. On wide screens the paragraph gets a margin
+   note to the right of the reading column, like Medium. */
+.prose :global(mark) {
+  background: var(--color-bg-highlight);
+  color: inherit;
+  padding: 0.1em 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* only where the 9-column area has room for 680 + 40 + 160 (no sideways scroll, #30) */
+@media (min-width: 1280px) {
+  .prose :global(:is(p, h2, h3):has(mark)) { position: relative; }
+  .prose :global(:is(p, h2, h3):has(mark))::after {
+    content: "Yating highlighted";
+    position: absolute;
+    top: 0.25em;
+    left: calc(100% + var(--spacing-xl));
+    width: 160px;
+    font: var(--type-caption);
+    color: var(--color-text-secondary);
+    pointer-events: none;
+  }
+  /* Inside the quote box the column edge is the box edge. */
+  .prose :global(blockquote :is(p, h2, h3):has(mark))::after {
+    left: calc(100% + var(--spacing-lg) + var(--spacing-xl));
+  }
+}
+
+/* Author-only floating button (logged in). */
+.hlAction {
+  position: fixed;
+  z-index: 50;
+  transform: translate(-50%, calc(-100% - var(--spacing-sm)));
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  font: var(--type-button);
+  color: var(--color-text-on-accent);
+  background: var(--color-accent);       /* main action: accent solid (§3) */
+  border: none;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-float);        /* floats over the text (#17) */
+  white-space: nowrap;
+}
+.hlAction:hover { background: var(--color-accent-strong); }
+
+.hlError {
+  font: var(--type-caption);
+  color: var(--color-text-secondary);
+  margin: 0;
 }

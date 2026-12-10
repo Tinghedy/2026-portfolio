@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./DrawingCanvas.module.css";
+import Icon from "../Icon/Icon";
 
 const COLORS = [
   "#111111", "#6b6b6b", "#ef4444", "#f97316",
@@ -112,17 +113,20 @@ export default function DrawingCanvas({ onInsert, onClose }) {
               className={`${styles.toolBtn} ${tool === "pen" ? styles.toolActive : ""}`}
               onClick={() => setTool("pen")}
               title="Pen"
-            >✏️</button>
+              aria-label="Pen"
+            ><Icon name="pencil" size={20} /></button>
             <button
               className={`${styles.toolBtn} ${tool === "marker" ? styles.toolActive : ""}`}
               onClick={() => setTool("marker")}
               title="Marker"
-            >🖊️</button>
+              aria-label="Marker"
+            ><Icon name="marker" size={20} /></button>
             <button
               className={`${styles.toolBtn} ${tool === "eraser" ? styles.toolActive : ""}`}
               onClick={() => setTool("eraser")}
               title="Eraser"
-            >🧹</button>
+              aria-label="Eraser"
+            ><Icon name="eraser" size={20} /></button>
           </div>
 
           <div className={styles.sep} />

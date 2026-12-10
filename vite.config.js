@@ -27,6 +27,8 @@ export default defineConfig({
           enabled: true,
           headless: true,
           provider: playwright({}),
+          // Desktop width: hover-only features (CursorTooltip) are off ≤ 768px
+          viewport: { width: 1280, height: 800 },
           instances: [{
             browser: 'chromium'
           }]

@@ -1,19 +1,14 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import Label from "../../components/Label/Label";
 import styles from "./Notes.module.css";
+import Icon from "../../components/Icon/Icon";
 
-const CARD_COLORS = [
-  "#D6EAF8", "#D5F5E3", "#E8DAEF",
-  "#FDEBD0", "#FADBD8", "#D1F2EB",
-];
-
-function NoteCard({ note, color, onClick }) {
+// Cards are one neutral surface (CHAIN_TASTE #14, #16): the six pastel
+// card colours and the matching dot in the modal were removed.
+function NoteCard({ note, onClick }) {
   return (
-    <article
-      className={styles.card}
-      style={{ backgroundColor: color }}
-      onClick={onClick}
-    >
+    <article className={styles.card} onClick={onClick}>
       <div className={styles.cardTop}>
         <span className={styles.cardDate}>{note.date}</span>
       </div>
@@ -24,7 +19,7 @@ function NoteCard({ note, color, onClick }) {
       {note.tags?.length > 0 && (
         <div className={styles.cardTags}>
           {note.tags.map((tag) => (
-            <span key={tag} className={styles.cardTag}>#{tag}</span>
+            <Label key={tag} variant="outline">#{tag}</Label>
           ))}
         </div>
       )}
@@ -35,6 +30,7 @@ function NoteCard({ note, color, onClick }) {
 export default function Notes() {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [activeTag, setActiveTag] = useState("all");
   const [selectedIdx, setSelectedIdx] = useState(null);
 
@@ -44,7 +40,8 @@ export default function Notes() {
       .select("id, title, date, tags, summary, content")
       .order("date", { ascending: false })
       .then(({ data, error }) => {
-        if (!error) setNotes(data ?? []);
+        if (error) setLoadError(true);
+        else setNotes(data ?? []);
         setLoading(false);
       });
   }, []);
@@ -81,8 +78,6 @@ export default function Notes() {
     return () => { document.body.style.overflow = ""; };
   }, [isOpen]);
 
-  const colorOf = (idx) => CARD_COLORS[idx % CARD_COLORS.length];
-
   return (
     <>
       <main className={`${styles.page} ${isOpen ? styles.blurred : ""}`}>
@@ -109,6 +104,8 @@ export default function Notes() {
 
         {loading ? (
           <p className={styles.empty}>Loading…</p>
+        ) : loadError ? (
+          <p className={styles.empty} role="alert">Couldn't load notes. Try again later.</p>
         ) : filtered.length === 0 ? (
           <p className={styles.empty}>No notes yet.</p>
         ) : (
@@ -117,7 +114,6 @@ export default function Notes() {
               <NoteCard
                 key={note.id}
                 note={note}
-                color={colorOf(i)}
                 onClick={() => setSelectedIdx(i)}
               />
             ))}
@@ -135,25 +131,21 @@ export default function Notes() {
             disabled={!hasPrev}
             aria-label="Previous note"
           >
-            ‹
+            <Icon name="arrow-left" size={20} />
           </button>
 
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <div
-                className={styles.modalDot}
-                style={{ backgroundColor: colorOf(selectedIdx) }}
-              />
               <h2 className={styles.modalTitle}>{selectedNote.title}</h2>
               <span className={styles.modalCounter}>
                 {selectedIdx + 1} / {filtered.length}
               </span>
               <button className={styles.modalClose} onClick={close} aria-label="Close">
-                ✕
+                <Icon name="close" size={20} />
               </button>
             </div>
 
-            <p className={styles.modalDate}>📅 {selectedNote.date}</p>
+            <p className={styles.modalDate}><Icon name="calendar" /> {selectedNote.date}</p>
 
             {selectedNote.content ? (
               <div
@@ -167,7 +159,7 @@ export default function Notes() {
             {selectedNote.tags?.length > 0 && (
               <div className={styles.modalTags}>
                 {selectedNote.tags.map((tag) => (
-                  <span key={tag} className={styles.cardTag}>#{tag}</span>
+                  <Label key={tag} variant="outline">#{tag}</Label>
                 ))}
               </div>
             )}
@@ -180,7 +172,7 @@ export default function Notes() {
             disabled={!hasNext}
             aria-label="Next note"
           >
-            ›
+            <Icon name="arrow-right" size={20} />
           </button>
 
         </div>

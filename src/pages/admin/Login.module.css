@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 32px;
 }
 
 .box {
@@ -12,55 +12,54 @@
 }
 
 .title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0 0 2rem;
-  letter-spacing: -0.02em;
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-medium);
+  margin: 0 0 32px;
+  letter-spacing: var(--tracking-tight);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .input {
   width: 100%;
-  padding: 0.875rem 1rem;
-  font-size: 1rem; /* 16px prevents iOS zoom on focus */
+  padding: 16px 16px;
+  font-size: var(--text-base); /* 16px prevents iOS zoom on focus */
   font-family: inherit;
-  border: 1px solid #ccc;
-  background: #fff;
-  border-radius: 4px;
+  border: 1px solid var(--color-border-input);
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-none);
   outline: none;
-  transition: border-color 0.2s;
   -webkit-appearance: none;
 }
 
 .input:focus {
-  border-color: #111;
+  border-color: var(--color-accent);
 }
 
 .error {
-  font-size: 0.85rem;
-  color: #c00;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .btn {
   width: 100%;
-  padding: 0.875rem 1rem;
-  font-size: 1rem;
+  padding: 16px 16px;
+  font-size: var(--text-base);
   font-family: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.03em;
-  background: #111;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: opacity 0.2s;
-  margin-top: 0.25rem;
+  transition: opacity var(--duration-base) var(--ease-focus);
+  margin-top: 4px;
   min-height: 48px;
 }
 
@@ -69,31 +68,31 @@
 }
 
 .notice {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
-  color: #1a6b2f;
+  color: var(--color-accent);
   margin: 0;
 }
 
 .link {
-  margin-top: 1rem;
+  margin-top: 16px;
   padding: 0;
   background: none;
   border: 0;
   font: inherit;
-  font-size: 0.85rem;
-  color: #555;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
   text-decoration: underline;
   cursor: pointer;
 }
 
 .link:hover {
-  color: #111;
+  color: var(--color-text-primary);
 }
 
 .hint {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
-  color: #555;
-  margin: -1rem 0 1.5rem;
+  color: var(--color-text-secondary);
+  margin: -16px 0 24px;
 }
