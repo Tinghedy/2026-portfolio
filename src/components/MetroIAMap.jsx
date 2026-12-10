@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import ZoomViewer from "./ZoomViewer/ZoomViewer";
 import styles from "./MetroIAMap.module.css";
+import Label from "./Label/Label";
 
 /* ──────────────────────────────────────────────────────────────
  * 北捷 App 原本 UI 資訊流（Figma node 4068:15153）
@@ -259,7 +260,7 @@ export default function MetroIAMap() {
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.hint}>
-        <span className={styles.badge}>Interactive</span>
+        <Label variant="fill">Interactive</Label>
         拖曳或捲動移動・＋／− 或雙指縮放・點圖例篩選・點節點聚焦
       </figcaption>
 

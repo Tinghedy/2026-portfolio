@@ -10,6 +10,7 @@ import CaseSidebar from "./CaseSidebar";
 import { CODE_COVERS } from "./codeCovers";
 import { ScrollSmoother, ScrollTrigger } from "../../motion/tokens";
 import styles from "./WorkDetail.module.css";
+import Icon from "../../components/Icon/Icon";
 
 /**
  * Presentation-only pass over the Tiptap HTML. Text and data are not
@@ -155,7 +156,7 @@ export function CaseView({ id, mode = "page", onClose, heroActive }) {
 
   const goBack = onClose ?? (() => navigate("/works"));
   const back = () => (
-    <button onClick={goBack} className={styles.back} data-enter="">← Works</button>
+    <button onClick={goBack} className={styles.back} data-enter=""><Icon name="arrow-left" /> Works</button>
   );
 
   if (loading && !project) return (
@@ -236,7 +237,7 @@ export function CaseView({ id, mode = "page", onClose, heroActive }) {
             <h1 id={titleId} className={styles.title} tabIndex={-1}>{project.title}</h1>
             {link && (
               <a className={styles.cta} href={link} target="_blank" rel="noopener noreferrer">
-                {link.replace(/^https?:\/\//, "").replace(/\/$/, "")} <span aria-hidden="true">→</span>
+                {link.replace(/^https?:\/\//, "").replace(/\/$/, "")} <Icon name="arrow-right" />
               </a>
             )}
           </header>

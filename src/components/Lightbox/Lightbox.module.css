@@ -41,7 +41,10 @@
   color: var(--color-rule-on-photo);
   background: none;
   border: 0;
-  padding: var(--spacing-xs) 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
 }
 
 .close:focus-visible {

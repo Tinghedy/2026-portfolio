@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { gsap, ScrollSmoother, prefersReducedMotion } from "../../motion/tokens";
 import styles from "./CaseSidebar.module.css";
+import Icon from "../../components/Icon/Icon";
 
 /**
  * Case-page sidebar (ref: meganyap.me): back link, table of contents
@@ -73,7 +74,7 @@ export default function CaseSidebar({ headings, onBack, backLabel = "Works", roo
   return (
     <aside className={styles.sidebar} aria-label="Case study navigation" data-enter="">
       <button type="button" className={styles.home} onClick={onBack}>
-        <span className={styles.arrow} aria-hidden="true">←</span> {backLabel}
+        <span className={styles.arrow}><Icon name="arrow-left" /></span> {backLabel}
       </button>
 
       {headings.length > 0 && (
@@ -97,7 +98,7 @@ export default function CaseSidebar({ headings, onBack, backLabel = "Works", roo
       )}
 
       <button type="button" className={styles.top} onClick={() => jump(null)}>
-        <span className={styles.arrow} aria-hidden="true">↑</span> Back to top
+        <span className={styles.arrow}><Icon name="arrow-up" /></span> Back to top
       </button>
     </aside>
   );

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import styles from "./NotesDashboard.module.css";
+import Icon from "../../components/Icon/Icon";
 
 function ConfirmDialog({ note, onConfirm, onCancel }) {
   return (
@@ -54,7 +55,7 @@ export default function NotesDashboard() {
             aria-haspopup="listbox"
             aria-expanded={showDropdown}
           >
-            Learning Notes <span className={styles.dropdownCaret}>▾</span>
+            Learning Notes <span className={styles.dropdownCaret}><Icon name="chevron-down" /></span>
           </button>
           {showDropdown && (
             <>

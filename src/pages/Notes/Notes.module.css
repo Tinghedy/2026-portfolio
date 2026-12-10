@@ -1,15 +1,14 @@
-/* Notes — Style C: square, no shadows (S1, S2), tokens only.
-   Card background colours are per-note content (inline style). */
+/* Notes — list page: full 12 columns in the shared page frame
+   (CHAIN_TASTE #1, #2). Cards are one neutral surface; no frames (#17);
+   the modal floats by shadow. Tokens only. */
 .page {
-  max-width: 1100px;
+  max-width: var(--layout-max);
   margin: 0 auto;
-  padding: 120px var(--spacing-lg) 80px;
-  transition: filter var(--duration-base) var(--ease-focus), transform var(--duration-base) var(--ease-focus);
+  padding: var(--layout-nav-clearance) var(--layout-gutter) var(--spacing-3xl);
 }
 
+/* Modal open: the page behind stops taking clicks; the backdrop dims it */
 .blurred {
-  filter: blur(6px);
-  transform: scale(0.98);
   pointer-events: none;
   user-select: none;
 }
@@ -19,7 +18,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 32px;
+  margin-bottom: var(--spacing-xl);
 }
 
 .title {
@@ -35,60 +34,66 @@
   margin: 0;
 }
 
-/* ── Tag filter (square toggles; current = accent) ── */
+/* ── Tag filter: pills laid out flat (#23); current = accent solid (§3) ── */
 .tagBar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
-  margin-bottom: 32px;
+  margin-bottom: var(--spacing-xl);
 }
 
 .tagBtn {
-  padding: 6px 14px;
-  border: 1px solid var(--color-border-hairline);
-  background: transparent;
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  border: 0;
+  background: var(--color-bg-surface);
   border-radius: var(--radius-none);
   font: var(--label-font);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition:
-    border-color var(--duration-step) var(--ease-focus),
-    color var(--duration-step) var(--ease-focus),
-    background var(--duration-step) var(--ease-focus);
 }
-.tagBtn:hover { border-color: var(--color-text-primary); color: var(--color-text-primary); }
-.tagBtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tagBtn:hover { background: var(--color-bg-surface-strong); color: var(--color-text-primary); }
 .tagActive,
 .tagActive:hover {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-text-on-accent);
 }
 
-/* ── Grid ── */
+/* ── Grid: same columns as Works ── */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-gap-x);
   align-items: start;
 }
 
-/* ── Card: hover draws a 1px frame instead of lifting with a shadow ── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ── Card: a surface; hover steps it one level ── */
 .card {
-  border: 1px solid transparent;
+  background: var(--color-bg-surface);
   border-radius: var(--radius-none);
   padding: var(--spacing-lg);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--spacing-sm);
   cursor: pointer;
-  transition: border-color var(--duration-base) var(--ease-focus);
 }
 .card:hover {
-  border-color: var(--color-text-primary);
+  background: var(--color-bg-surface-strong);
+}
+/* tags are one step above the card; keep them one step above on hover */
+.card:hover .cardTags > * {
+  background: var(--color-bg-page);
 }
 
 .cardTop {
@@ -129,12 +134,10 @@
   margin-top: var(--spacing-xs);
 }
 
-/* ── Empty ── */
+/* ── Loading / empty / error ── */
 .empty {
   font: var(--type-caption);
   color: var(--color-text-secondary);
-  text-align: center;
-  margin-top: 5rem;
 }
 
 /* ── Overlay ── */
@@ -156,12 +159,12 @@
   to   { opacity: 1; }
 }
 
-/* ── Modal: raised white sheet with a hairline, no shadow ── */
+/* ── Modal: floats by shadow, no frame (#17) ── */
 .modal {
   background: var(--color-bg-raised);
-  border: 1px solid var(--color-border-hairline);
   border-radius: var(--radius-none);
-  padding: 32px;
+  box-shadow: var(--shadow-float);
+  padding: var(--spacing-xl);
   width: 90%;
   max-width: 580px;
   max-height: 80vh;
@@ -173,22 +176,14 @@
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 .modalHeader {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-}
-
-.modalDot {
-  width: 14px;
-  height: 14px;
-  border-radius: var(--radius-none);
-  flex-shrink: 0;
-  margin-top: 5px;
+  gap: var(--spacing-md);
 }
 
 .modalTitle {
@@ -199,26 +194,30 @@
 }
 
 .modalClose {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: calc(-1 * var(--spacing-sm)) calc(-1 * var(--spacing-sm)) 0 0;
   background: none;
   border: none;
   cursor: pointer;
-  font: var(--type-ui);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: 0;
   border-radius: var(--radius-none);
   color: var(--color-text-secondary);
-  transition: background var(--duration-step) var(--ease-focus);
   flex-shrink: 0;
 }
 .modalClose:hover { background: var(--color-bg-surface); color: var(--color-text-primary); }
 
 .modalCounter {
   font: var(--type-data);
-  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-/* ── Nav arrows: square, hairline ── */
+/* ── Nav arrows: square surface ── */
 .navArrow {
   position: relative;
   z-index: 1;
@@ -226,32 +225,30 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-none);
-  border: 1px solid var(--color-border-hairline);
+  border: 0;
   background: var(--color-bg-raised);
-  font: var(--type-section);
-  line-height: 1;
   color: var(--color-text-primary);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition:
-    background var(--duration-step) var(--ease-focus),
-    border-color var(--duration-step) var(--ease-focus),
-    opacity var(--duration-step) var(--ease-focus);
 }
 .navArrow:hover:not(:disabled) {
-  border-color: var(--color-text-primary);
+  background: var(--color-bg-surface-strong);
 }
 .navArrow:disabled {
-  opacity: 0.2;
+  color: var(--color-text-tertiary);   /* disabled = the lightest text step (#11) */
   cursor: default;
 }
 .navLeft  { margin-right: var(--spacing-md); }
 .navRight { margin-left: var(--spacing-md); }
 
 .modalDate {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
   font: var(--type-data);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -278,12 +275,14 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 768px) {
+  .page { padding-inline: var(--layout-gutter-mobile); }
+}
+
 @media (max-width: 600px) {
-  .page { padding: 100px var(--spacing-md) 60px; }
-  .grid { grid-template-columns: 1fr; }
   .header { flex-direction: column; align-items: flex-start; gap: var(--spacing-md); }
   .modal { padding: var(--spacing-lg); }
-  .overlay { flex-direction: column; padding: var(--spacing-md); gap: 12px; }
+  .overlay { flex-direction: column; padding: var(--spacing-md); gap: var(--spacing-md); }
   .navLeft, .navRight { margin: 0; }
   .navLeft  { order: 2; }
   .navRight { order: 3; }

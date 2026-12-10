@@ -18,21 +18,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  font-size: 15px;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font: var(--type-caption);
   color: var(--color-text-secondary); /* site hint, not part of the app design; ≥ 4.5:1 */
+  font-family: var(--font-sans);
 }
 
-.badge {
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #2e7d8c, #6c63e6);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-}
-
+/* taste:art — everything below reproduces the project's own app design
+   (its colours, radii, type and motion), like a screenshot. It is case
+   content, not site UI, so CHAIN_TASTE counts it as an art element (#3)
+   and scripts/taste-check.mjs skips it. Site UI goes above this line. */
 /* The board itself; ZoomViewer scales and positions it. */
 .canvas {
   position: relative;

@@ -8,10 +8,10 @@
 .loading span {
   width: 24px;
   height: 24px;
-  border: 2px solid #ccc;
-  border-top-color: #111;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+  /* a square that turns in four steps: the site's block motif, no ring */
+  background: var(--color-text-primary);
+  border-radius: var(--radius-none);
+  animation: spin calc(var(--duration-focus) * 2) var(--ease-step) infinite;
 }
 
 @keyframes spin {

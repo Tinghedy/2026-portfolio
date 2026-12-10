@@ -8,7 +8,7 @@ import styles from "./Label.module.css";
  *   <Label variant="fill" size="lg">UI/UX</Label>  fill: tags above a case title
  *   <Label variant="solid" color="#1043E5">UX</Label>  solid: cover badge
  *
- * Text: --label-font (mono 11px bold, uppercase, tracking 0.06em);
+ * Text: --label-font (mono 12px regular, uppercase, tracking 0.06em);
  * size="lg": --label-font-lg (mono 14px regular).
  * `color` (solid only) is a background hex; the text colour is picked
  * for contrast by the caller (see CoverTag).

@@ -1,57 +1,75 @@
-/* Blog post — same reading column and --article-* text roles as the
-   case study page (WorkDetail.module.css). Date and tags are <Label>.
+/* Blog post — same --article-* text roles as the case study page
+   (WorkDetail.module.css). Date and tags are <Label>.
    No cover: Blog posts never show a hero image. */
 
-/* ── Page ── */
+/* ── Page ──
+   Long text → 3+9 (CHAIN_TASTE #2) inside the shared page frame (#1):
+   Back sits in the left 3 columns, the post in the right 9, capped at
+   the reading width. */
 .page {
   min-height: 100vh;
-  padding-top: calc(var(--grid-unit) * 10px); /* 80px: below fixed navbar */
+  padding-top: var(--layout-nav-clearance);
+  padding-bottom: var(--spacing-3xl);
   background: var(--color-bg-page);
   color: var(--color-text-primary);
+}
+
+.frame {
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--layout-gap-x);
+  align-items: start;
 }
 
 .stateText {
   font: var(--type-caption);
   color: var(--color-text-secondary);
-  padding: var(--spacing-2xl) var(--spacing-lg);
-  text-align: center;
+  max-width: var(--layout-max);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
 }
 
-/* ── Top bar ── */
+/* ── Left column: Back ── */
 .topBar {
-  max-width: calc(var(--layout-reading) + 2 * var(--spacing-lg));
-  margin: 0 auto;
-  padding: var(--spacing-lg) var(--spacing-lg) 0;
+  grid-column: 1 / 4;
+  position: sticky;
+  top: var(--layout-nav-clearance);
+}
+
+/* the not-found state has no frame: give the bar the frame itself */
+.page > .topBar {
+  max-width: var(--layout-max);
+  margin: 0 auto var(--spacing-md);
+  padding: 0 var(--layout-gutter);
+  position: static;
 }
 
 .back {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
+  min-height: 40px;
   font: var(--article-meta-font);
   text-decoration: none;
   background: none;
   border: none;
   padding: 0;
   color: var(--color-text-secondary);
-  transition: color var(--duration-base) var(--ease-focus);
 }
 .back:hover { color: var(--color-text-primary); }
-.back:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: var(--spacing-xs);
-}
 
 .backBottom {
   align-self: flex-start;
   margin-top: var(--spacing-xl);
 }
 
-/* ── Inner content ── */
+/* ── Right column: the post ── */
 .inner {
-  max-width: calc(var(--layout-reading) + 2 * var(--spacing-lg));
-  margin: 0 auto;
-  padding: var(--spacing-2xl) var(--spacing-lg) calc(var(--grid-unit) * 16px);
+  grid-column: 4 / -1;
+  max-width: var(--layout-reading);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
@@ -135,7 +153,7 @@
 
 .prose :global(strong) {
   color: var(--color-text-primary);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-medium);
 }
 
 .prose :global(em) {
@@ -152,7 +170,6 @@
   margin: var(--spacing-xl) auto;
   background: var(--color-bg-surface);
   border-radius: var(--radius-none);
-  border: 1px solid var(--color-border-subtle);
 }
 
 /* Caption: a <p> right after an image whose only content is <em>.
@@ -172,27 +189,29 @@
 .prose :global(blockquote) {
   margin: var(--spacing-lg) 0;
   padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--color-bg-surface);
-  border-left: 4px solid var(--color-border-hairline);
+  background: var(--color-bg-surface);   /* a surface step, no side rule (#17) */
   color: var(--color-text-primary);
 }
 .prose :global(blockquote ul),
 .prose :global(blockquote ol) { margin-bottom: 0; }
 .prose :global(li > p) { margin: 0; }
 
-/* Divider: body ↔ end matter */
+/* Divider: body ↔ end matter. Space, not a line (#17: groups are
+   separated by surface or space, never a rule). */
 .prose :global(hr) {
-  height: 1px;
+  height: 0;
   border: 0;
-  background: var(--color-border-subtle);
   margin: var(--spacing-2xl) 0;
 }
 .prose :global(hr + h2) { margin-top: 0; }
 
 /* ── Mobile ── */
-@media (max-width: 600px) {
-  .topBar { padding: var(--spacing-md) var(--spacing-md) 0; }
-  .inner { padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl); gap: var(--spacing-md); }
+@media (max-width: 768px) {
+  .frame,
+  .stateText,
+  .page > .topBar { padding: 0 var(--layout-gutter-mobile); }
+  .topBar { grid-column: 1 / -1; position: static; margin-bottom: var(--spacing-md); }
+  .inner { grid-column: 1 / -1; gap: var(--spacing-md); }
 }
 
 /* ── Author highlights ──
@@ -206,7 +225,8 @@
   -webkit-box-decoration-break: clone;
 }
 
-@media (min-width: 1120px) {
+/* only where the 9-column area has room for 680 + 40 + 160 (no sideways scroll, #30) */
+@media (min-width: 1280px) {
   .prose :global(:is(p, h2, h3):has(mark)) { position: relative; }
   .prose :global(:is(p, h2, h3):has(mark))::after {
     content: "Yating highlighted";
@@ -229,18 +249,17 @@
   position: fixed;
   z-index: 50;
   transform: translate(-50%, calc(-100% - var(--spacing-sm)));
-  padding: var(--spacing-xs) var(--spacing-sm);
-  font: var(--type-caption);
-  color: var(--color-text-inverse);
-  background: var(--color-bg-inverse);
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  font: var(--type-button);
+  color: var(--color-text-on-accent);
+  background: var(--color-accent);       /* main action: accent solid (§3) */
   border: none;
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-float);        /* floats over the text (#17) */
   white-space: nowrap;
 }
-.hlAction:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
+.hlAction:hover { background: var(--color-accent-strong); }
 
 .hlError {
   font: var(--type-caption);

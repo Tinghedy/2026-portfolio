@@ -1,5 +1,6 @@
-/* Label — one family for every small tag (P2). Mono, bold, uppercase,
-   wide tracking (T2, T5 `label` role). Square. */
+/* Label — one family for every small tag (P2). Mono 12px regular,
+   uppercase, wide tracking (T2, T5 `label` role). Square. No frames
+   (CHAIN_TASTE #17): a tag is a step of surface, never an outline. */
 .label {
   display: inline-block;
   font: var(--label-font);
@@ -16,10 +17,11 @@
   color: var(--color-text-on-accent);
 }
 
-/* Hairline box — content tags (Blog) */
+/* Content tags (Blog, Notes). Kept as its own variant for the API, but it
+   is now a surface step like `fill`: one level above whatever it sits on. */
 .outline {
-  padding: 2px var(--spacing-sm);
-  border: 1px solid var(--color-border-hairline);
+  padding: var(--label-pad);
+  background: var(--color-bg-surface-strong);
   color: var(--color-text-secondary);
 }
 

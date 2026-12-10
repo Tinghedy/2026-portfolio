@@ -4,6 +4,10 @@
    4:3 box with the logo centred and larger, the train smaller
    (approach ref: meganyap.me's banner — fluid box, anchored layers).
    Colours live inside the Figma SVGs (project brand art, like a photo). */
+/* taste:art — everything below reproduces the project's own app design
+   (its colours, radii, type and motion), like a screenshot. It is case
+   content, not site UI, so CHAIN_TASTE counts it as an art element (#3)
+   and scripts/taste-check.mjs skips it. Site UI goes above this line. */
 .cover {
   position: absolute;
   inset: 0;

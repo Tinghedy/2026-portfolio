@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, getMotion, prefersReducedMotion } from "../../motion/tokens";
 import styles from "./ZoomViewer.module.css";
+import Icon from "../Icon/Icon";
 
 const EDGE_PAD = 24;     // space around the canvas when it is fitted
 const ZOOM_STEPS = 4;    // button clicks from "fit" to max
@@ -198,8 +199,8 @@ export default function ZoomViewer({ canvasWidth, canvasHeight, maxZoom = 5, lab
         </div>
       </div>
       <div className={styles.controls}>
-        <button type="button" className={styles.btn} onClick={zoomIn} disabled={!btn.canIn} aria-label="Zoom in">+</button>
-        <button type="button" className={styles.btn} onClick={zoomOut} disabled={!btn.canOut} aria-label="Zoom out">−</button>
+        <button type="button" className={styles.btn} onClick={zoomIn} disabled={!btn.canIn} aria-label="Zoom in"><Icon name="plus" size={20} /></button>
+        <button type="button" className={styles.btn} onClick={zoomOut} disabled={!btn.canOut} aria-label="Zoom out"><Icon name="minus" size={20} /></button>
       </div>
     </div>
   );

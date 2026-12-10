@@ -11,6 +11,7 @@ import FigmaImportModal from "../../components/admin/FigmaImportModal";
 import AIAssistantBar from "../../components/admin/AIAssistantBar";
 import { DEFAULT_TAG_COLOR, readableTextColor } from "../Works/CoverTag";
 import styles from "./ProjectForm.module.css";
+import Icon from "../../components/Icon/Icon";
 
 const AUTO_SAVE_MS = 30 * 60 * 1000;
 
@@ -31,7 +32,7 @@ function TagsInput({ tags, onChange }) {
       {tags.map((tag) => (
         <span key={tag} className={styles.tagPill}>
           {tag}
-          <button type="button" onClick={() => remove(tag)} aria-label={`Remove ${tag}`}>×</button>
+          <button type="button" onClick={() => remove(tag)} aria-label={`Remove ${tag}`}><Icon name="close" /></button>
         </span>
       ))}
       <input
@@ -280,7 +281,7 @@ export default function ProjectForm() {
       {/* ── Top bar ── */}
       <header className={styles.topBar}>
         <button type="button" onClick={() => navigate("/admin/dashboard")} className={styles.btnBack}>
-          ← Dashboard
+          <Icon name="arrow-left" /> Dashboard
         </button>
         <span className={styles.topBarTitle}>
           {form.title || (isEdit ? "Edit Project" : "New Project")}
@@ -291,7 +292,7 @@ export default function ProjectForm() {
           onClick={() => setShowSettings(s => !s)}
           className={`${styles.btnSettings}${showSettings ? ` ${styles.btnSettingsActive}` : ""}`}
         >
-          ⚙ Settings
+          <Icon name="settings" /> Settings
         </button>
         <button
           type="button"
@@ -392,7 +393,7 @@ export default function ProjectForm() {
                   type="color"
                   value={/^#[0-9a-fA-F]{6}$/.test(form.tag_color) ? form.tag_color : DEFAULT_TAG_COLOR}
                   onChange={(e) => { const next = { ...formRef.current, tag_color: e.target.value }; setForm(next); formRef.current = next; setSaveStatus(null); }}
-                  style={{ width: "40px", height: "34px", padding: "2px", border: "1px solid rgba(0,0,0,0.15)", borderRadius: "6px", background: "none", cursor: "pointer" }}
+                  style={{ width: "40px", height: "40px", padding: "4px", border: "1px solid var(--color-border-input)", borderRadius: 0, background: "none", cursor: "pointer" }}
                   aria-label="選擇標籤顏色"
                 />
                 <input
@@ -439,7 +440,7 @@ export default function ProjectForm() {
                           setRemovedImages(prev => [...prev, url]);
                         }}
                         className={styles.imgRemove}
-                      >×</button>
+                      ><Icon name="close" /></button>
                     </div>
                     <input
                       type="text"
@@ -461,7 +462,7 @@ export default function ProjectForm() {
                           setNewCaptions(prev => prev.filter((_, idx) => idx !== i));
                         }}
                         className={styles.imgRemove}
-                      >×</button>
+                      ><Icon name="close" /></button>
                     </div>
                     <input
                       type="text"
@@ -510,8 +511,8 @@ export default function ProjectForm() {
           </button>
           <input ref={inlineImageRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleInlineImage} />
           <span className={styles.divider} />
-          <button type="button" onClick={() => setShowFigmaModal(true)} style={{ color: "#0d99ff", fontWeight: 500 }}>
-            🎨 Figma 匯入
+          <button type="button" onClick={() => setShowFigmaModal(true)}>
+            <Icon name="import" /> Figma 匯入
           </button>
         </div>
       )}
@@ -583,7 +584,7 @@ export default function ProjectForm() {
               </>
             ) : (
               <div className={styles.coverZonePlaceholder}>
-                <span className={styles.coverZoneIcon}>＋</span>
+                <span className={styles.coverZoneIcon}><Icon name="plus" size={24} /></span>
                 <span>新增封面圖片 / 影片</span>
               </div>
             )}

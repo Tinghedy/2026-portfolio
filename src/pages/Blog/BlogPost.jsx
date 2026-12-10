@@ -5,6 +5,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { highlightRange, removeHighlight } from "../../lib/highlight";
 import Label from "../../components/Label/Label";
 import styles from "./BlogPost.module.css";
+import Icon from "../../components/Icon/Icon";
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -97,7 +98,7 @@ export default function BlogPost() {
   if (!post) return (
     <main className={styles.page}>
       <div className={styles.topBar}>
-        <button onClick={() => navigate("/blog")} className={styles.back}>← Back</button>
+        <button onClick={() => navigate("/blog")} className={styles.back}><Icon name="arrow-left" /> Back</button>
       </div>
       <p className={styles.stateText}>Post not found.</p>
     </main>
@@ -105,10 +106,11 @@ export default function BlogPost() {
 
   return (
     <main className={styles.page}>
+     <div className={styles.frame}>
 
-      {/* ← Back (top) */}
+      {/* Back (top) */}
       <div className={styles.topBar}>
-        <button onClick={() => navigate("/blog")} className={styles.back}>← Back</button>
+        <button onClick={() => navigate("/blog")} className={styles.back}><Icon name="arrow-left" /> Back</button>
       </div>
 
       <div className={styles.inner}>
@@ -152,15 +154,16 @@ export default function BlogPost() {
         )}
         {saveError && <p className={styles.hlError} role="alert">{saveError}</p>}
 
-        {/* ← Back (bottom) */}
+        {/* Back (bottom) */}
         <button
           onClick={() => navigate("/blog")}
           className={`${styles.back} ${styles.backBottom}`}
         >
-          ← Back
+          <Icon name="arrow-left" /> Back
         </button>
 
       </div>
+     </div>
     </main>
   );
 }

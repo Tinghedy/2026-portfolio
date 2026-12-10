@@ -7,13 +7,15 @@ import styles from "./Blog.module.css";
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     supabase
       .from("posts")
       .select("*")
       .order("date", { ascending: false })
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) setLoadError(true);
         setPosts(data ?? []);
         setLoading(false);
       });
@@ -25,6 +27,8 @@ export default function Blog() {
         <h1 className={styles.pageTitle}>Blog</h1>
         {loading ? (
           <p className={styles.empty}>Loading…</p>
+        ) : loadError ? (
+          <p className={styles.empty} role="alert">Couldn't load posts. Try again later.</p>
         ) : posts.length === 0 ? (
           <p className={styles.empty}>No posts yet.</p>
         ) : (

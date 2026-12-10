@@ -1,5 +1,7 @@
 # Design System — Style C「Light Grey × Blue」
 
+> **2026-12-10：網站收斂到 [`CHAIN_TASTE.md`](CHAIN_TASTE.md)（設計憲法）。** 兩份衝突時以 CHAIN_TASTE 為準。每次改 UI 前後跑 `node scripts/taste-check.mjs`；它掃 `src/` 與 `tokens.css`，跳過首頁開場（`public/hero.html`）和標了 `/* taste:art` 的作品重現區段。這次改了什麼、為什麼，見文末「CHAIN_TASTE 收斂紀錄」。Figma 變數還沒跟著改（字級、字重、`bg-raised`、`text-inverse-secondary`、新的 `border-input`、`shadow-float`、`type-button`）。
+
 這份文件說明網站的視覺系統：token 是什麼、什麼時候用、以及幾個元件與動態的行為。
 改樣式之前先讀這份；新增的東西如果這裡沒有對應的 token 或規則，先補文件再寫 code。
 
@@ -18,7 +20,7 @@
 
 1. **矩形 = 注意力在這裡。** 首頁的方塊、作品卡片上清楚的方框、導覽列的目前頁、按鈕，都是同一個視覺語言：被框起來的地方就是焦點。不要拿矩形框當純裝飾。
 2. **主色只給「現在在哪／可以互動」。** `--color-accent` 用在目前位置與可互動元素（目前頁、主要按鈕、鍵盤焦點框），一個畫面最多兩三塊。靜態內容一律用灰階。
-3. **直角、無陰影、對齊 8px 方格。** 圓角一律 `--radius-none`，不加 `box-shadow`。尺寸與間距用 spacing token 或 `--grid-unit` 的倍數。**首頁背景漸層是唯一例外**。
+3. **直角、只有浮層有陰影、間距用 4 的倍數。** 圓角一律 `--radius-none`。展示區塊不加框，同一組用同一階底色；只有輸入框有 1px 框（`--color-border-input`）；浮在上面的東西（彈窗、下拉選單、浮動按鈕）用 `--shadow-float`（硬邊、無模糊）。**首頁背景漸層是唯一例外**。
 4. **模糊只用在圖上。** 標題、年份、任何文字永遠清楚。模糊是「失焦」的意思，只屬於影像。
 
 ---
@@ -44,18 +46,20 @@ Storybook 的 Foundations 頁直接解析 `tokens.css`，每列顯示「指向�
 | `--color-bg-page` | neutral-50 | `#F6F6F6` | 全站頁面底色 |
 | `--color-bg-surface` | neutral-100 | `#ECEDEF` | 次一層：卡片圖片底色、沒有封面的方塊、inline code |
 | `--color-bg-surface-strong` | neutral-200 | `#DCDEE2` | 更明顯的面 |
-| `--color-bg-raised` | neutral-0 | `#FFFFFF` | 浮起的面：彈窗、輸入框 |
+| `--color-bg-raised` | neutral-50 | `#F6F6F6` | 浮起的面：彈窗、輸入框（不用純白；靠陰影浮起） |
 | `--color-text-primary` | neutral-900 | `#0A0A0C` | 主要文字、標題 |
 | `--color-text-secondary` | neutral-500 | `#5A6069` | 次要文字：年份、說明、標籤。三層背景上對比都 ≥ 4.7:1 |
 | `--color-text-tertiary` | neutral-400 | `#8D939C` | 只給裝飾或停用狀態，不放必讀資訊 |
 | `--color-text-on-accent` | neutral-0 | `#FFFFFF` | 主色上的文字（7.1:1） |
 | `--color-accent` | blue-500 | `#1043E5` | 主色（見下） |
 | `--color-accent-strong` | blue-700 | `#0B2FA6` | 淺底上的文字連結 |
-| `--color-border-hairline` | neutral-300 | `#C6CAD0` | 看得見的細線、標籤外框 |
-| `--color-border-subtle` | neutral-200 | `#DCDEE2` | 安靜的細線：圖片外框、hr、引言左線 |
+| `--color-border-input` | neutral-500 | `#5A6069` | 輸入框的 1px 框（對比 ≥ 3:1）。全站唯一的框 |
+| `--color-border-hairline` | neutral-300 | `#C6CAD0` | 只在圖裡用（圖表線條），不當元件外框 |
+| `--color-border-subtle` | neutral-200 | `#DCDEE2` | 只在圖裡用 |
+| `--shadow-float` | — | 硬邊兩層 | 浮層：彈窗、下拉選單、浮動按鈕、卡片上的示範面板 |
 | `--color-bg-inverse` | neutral-900 | `#0A0A0C` | 深色強調面：案例頁的強調色塊 |
 | `--color-text-inverse` | neutral-0 | `#FFFFFF` | 深色面上的主要文字 |
-| `--color-text-inverse-secondary` | neutral-300 | `#C6CAD0` | 深色面上的補充說明 |
+| `--color-text-inverse-secondary` | neutral-400 | `#8D939C` | 深色面上的補充說明（6.2:1）；和 tertiary 同一階，文字維持 3 種灰 |
 | `--color-rule-on-photo` | neutral-0 | `#FFFFFF` | 疊在照片上的線與小字 |
 | `--color-backdrop` | alpha-black-30 | | 案例頁、Notes 彈窗後的遮罩 |
 | `--color-backdrop-heavy` | alpha-black-90 | | 圖片燈箱 |
@@ -66,8 +70,8 @@ Storybook 的 Foundations 頁直接解析 `tokens.css`，每列顯示「指向�
 
 - **主字體** `--font-sans`：標題與內文共用（T1），層級靠字重和字級分，不再用第二套標題字。定案是 LINE Seed，webfont 還沒自架，目前顯示的是後備的 Noto Sans TC。
 - **Mono** `--font-mono`（Space Mono 400／700）：小標籤與數據的識別（T2），包括 badge、標籤、年份、日期、meta、Back、游標提示、**導覽列連結與 Admin 按鈕**，以及首頁開場動畫底部那排資訊（大標與小字都是）。
-- **字級階層**（T3，rem）：`--text-2xs` 11 · `xs` 12 · `sm` 14 · `md` 15 · `base` 16 · `lg` 18 · `xl` 20 · `2xl` 22 · `3xl` 26 · `4xl` 28 · `5xl` 34 · `6xl` 40。上面幾階照 meganyap.me 的案例頁：段落標題 22 → 26 → 28、案例標題 28 → 34 → 40。最大到 40px。
-- **字重** 400／500／700；**行高** 1.2／1.3／1.5／1.65；**字距** -0.02em／0／0.06em／0.12em（T4）。
+- **字級階層**（T3，rem，6 階）：`--text-xs` 12 · `sm` 14 · `base` 16 · `xl` 20 · `4xl` 28 · `6xl` 40。2026-12-10 從 12 階收成 6 階（CHAIN_TASTE #7：≤ 7 種、最大 ≤ 內文 × 3）：11→12、15→14、18→20、22→20、26→28、34→40。最小字 12px（#8）。
+- **字重** 400／500／600（#10：≤ 3 種、全部 ≤ 600）。標題用 500，不用粗體；600 只給按鈕（`--type-button`）。**行高** 1.2／1.3／1.5／1.65；**字距** -0.03em／0／0.06em／0.12em（T4）。
 - `html` 字級是 `100%`，尊重使用者的瀏覽器設定（T7）。
 
 **文字角色**（T5）：全站文字只能從這張表選。每個角色是一個 `font` 簡寫 token，加上選用的字距 token：
@@ -79,21 +83,22 @@ letter-spacing: var(--type-title-tracking);
 
 | 角色 | 規格 | 用在 |
 |---|---|---|
-| `--type-display` | 40 / 700 / 1.2 | 桌機案例標題（≥ 768px）、Resume 名字 |
-| `--type-title` | 34 / 700 / 1.2 | 頁標題、平板案例標題（≥ 640px） |
-| `--type-title-sm` | 28 / 700 / 1.2 | 手機案例標題 |
-| `--type-section` | 28 / 700 / 1.2 | 案例頁 h2（≥ 768px；≥ 640px 用 `section-md` 26、手機 `section-sm` 22）、文章 h2 |
-| `--type-subsection` | 20 / 700 / 1.3 | 案例頁、文章 h3 |
-| `--type-body-lg` | 18 / 400 / 1.65 | Resume 自介 |
+| `--type-display` | 40 / 500 / 1.2 | 桌機案例標題（≥ 768px）、Resume 名字 |
+| `--type-title` | 40 / 500 / 1.2 | 頁標題、平板案例標題（≥ 640px） |
+| `--type-title-sm` | 28 / 500 / 1.2 | 手機案例標題 |
+| `--type-section` | 28 / 500 / 1.2 | 案例頁 h2（≥ 640px；手機 `section-sm` 20）、文章 h2 |
+| `--type-subsection` | 20 / 500 / 1.3 | 案例頁、文章 h3 |
+| `--type-body-lg` | 20 / 400 / 1.65 | Resume 自介 |
 | `--type-body` | 16 / 400 / 1.65 | 預設內文、側欄目錄 |
 | `--type-body-sm` | 14 / 400 / 1.65 | 案例頁、文章內文 |
-| `--type-ui` | 15 / 500 / 1.5 | 作品卡片標題、導覽列、按鈕 |
-| `--type-ui-strong` | 16 / 700 / 1.3 | Blog 卡片標題、h4、Logo |
+| `--type-ui` | 14 / 500 / 1.5 | 作品卡片標題 |
+| `--type-ui-strong` | 16 / 500 / 1.3 | Blog 卡片標題、h4、Logo |
+| `--type-button` | 14 / 600 / 1 | 按鈕。全站唯一的粗體角色 |
 | `--type-caption` | 14 / 400 / 1.5 | 圖說、摘要、次要說明 |
-| `--type-label` | mono 11 / 700 / 大寫 / 0.06em | 標籤（`Label` 元件） |
+| `--type-label` | mono 12 / 400 / 大寫 / 0.06em | 標籤（`Label` 元件） |
 | `--type-label-lg` | mono 14 / 400 / 大寫 / 0.06em | 大標籤：案例頁標題上方的 tags |
 | `--type-data` | mono 14 / 400 | 年份、日期、meta、Back |
-| `--type-tooltip` | mono 15 / 400 / 1.3 | 游標提示 |
+| `--type-tooltip` | mono 14 / 400 / 1.3 | 游標提示 |
 
 ### 版面（S3）
 
@@ -313,7 +318,7 @@ gsap.to(el, { autoAlpha: 1, duration: m.duration.focus, ease: m.ease.focus });
    - h2 22 → 26 → 28px，和上一段距 32 / 40 / 56px；同段內的段落間距 8px。h3 16px 粗體，h4 15px。
    - **圖片置中，最寬 760px、最高 70% 螢幕高**，直式截圖會維持手機大小，不會撐滿整欄（參考 320px／760px）。連續兩張以上自動並排，兩欄同高；手機疊成一欄。
    - 圖說：圖片後、整段只有 `<em>` 的段落，12px、secondary、置中，與圖距 8px。
-   - **強調色塊（callout）**：引言（blockquote）的第一行整行粗體時，變成強調色塊，用來突顯一句話，例如問題陳述（參考 meganyap.me 的 Problem statement）。粗體的第一行是主句（20px 粗體），之後的行是補充說明（14px、`--color-text-inverse-secondary`），不放小標。深色底 `--color-bg-inverse`、白字、置中、直角，內距 24px（≥ 640px 為 40 × 56px）。不用主色：主色只給目前位置與可互動元素（C3）。一般引言（第一行不是整行粗體）維持左邊細線的樣式。後台做法：按 Quote，再把第一行設成粗體。
+   - **強調色塊（callout）**：引言（blockquote）的第一行整行粗體時，變成強調色塊，用來突顯一句話，例如問題陳述（參考 meganyap.me 的 Problem statement）。粗體的第一行是主句（20px、500），之後的行是補充說明（14px、`--color-text-inverse-secondary`），不放小標。深色底 `--color-bg-inverse`、白字、置中、直角，內距 24px（≥ 640px 為 40 × 56px）。不用主色：主色只給目前位置與可互動元素（C3）。一般引言（第一行不是整行粗體）是一塊 `--color-bg-surface` 底色，不加左邊細線。後台做法：按 Quote，再把第一行設成粗體。
    - **互動插圖**（`proseEmbeds.jsx` 把特定圖片換成元件，例如 MetroSense 的雙模式圖、資訊架構圖）：跟圖片一樣最寬 760px、置中。資訊架構圖放在 `ZoomViewer` 裡（見下）。
    - 這些 `data-*` 標記和 h2 的 id 由 `prepareHtml()` 在 render 前加上，不改寫資料庫內容。
 
@@ -370,3 +375,20 @@ gsap.to(el, { autoAlpha: 1, duration: m.duration.focus, ease: m.ease.focus });
 - 例外：MetroSense 案例的互動插圖（`MetroHomeModes`、`MetroIAMap`）是作品內容，保留該專案自己的品牌色與字體，就像圖片一樣。
 - 後台頁面還沒收斂（A2 待決定）。
 - Notes 版面本身仍未決定。（Blog 已定，見上方 Blog 一節。）
+
+
+---
+
+## CHAIN_TASTE 收斂紀錄（2026-12-10）
+
+幅度 KEEP：只做版心、刻度吸附、手段收斂；顏色系統、元件、文案不動。首頁開場（`public/hero.html`）不在範圍內。
+
+- **版心（#1）**：導覽列、作品集、Blog、Notes、Resume、Blog 文章、後台列表都用 `--layout-max` 1600 ＋ `--layout-gutter` 56（手機 16）。案例頁側欄的文字左緣也對齊 56。
+- **版型（#2）**：作品集／Blog／Notes 滿 12 欄（3 → 2 → 1 欄）；Resume、Blog 文章 3+9（左 3 欄放標題或 Back，右 9 欄放內容，文字最寬 680／928）；後台登入置中。
+- **一種意思一種手段（§3）**：選中＝強調色實心（導覽列目前頁維持強調色字、案例頁目錄目前段、Notes 篩選、後台選單）；主要動作＝強調色實心（Resume 下載、案例頁專案連結、Blog 劃線、後台主要按鈕）；同一組＝同一階底色（Resume 時間軸、Blog/Notes 卡片、引言）；浮起＝`--shadow-float`。導覽列的 Admin 從黑色實心按鈕改成一般連結。
+- **框（#17）**：拿掉卡片 hover 框、標籤外框、圖片外框、引言左線、hr 細線（改成留白）、互動圖外框、後台所有非輸入框的框。
+- **字元 icon（#21）**：新增 `src/components/Icon/Icon.jsx`（SVG、24 格、1.5 線寬、方形端點），取代 ← → ↑ ‹ › × ✕ ✓ ▾ ⚙ 和 emoji。
+- **動態（#27）**：只動 transform／opacity。導覽列縮小改成背景層 scaleY＋內容 translateY；游標放大改用 `scale`；拿掉顏色、底色、框色的 transition（狀態直接切換）；Notes 彈窗背後的模糊拿掉。
+- **狀態（#28、#29）**：`index.css` 統一加上 focus-visible（強調色外框）與 active（下壓 1px）；Blog、Notes 補上載入失敗狀態（見 `CHANGES.md`）；Notes 停用的箭頭用最淡一階文字色。
+- **控制件 ≥ 40px（#30）**：導覽列連結、Back、縮放按鈕、Notes 關閉鈕、篩選、畫板工具鈕。
+- **作品重現（#3 藝術元素）**：MetroIAMap、MetroHomeModes、TaigiCover、MetroCover、HoverPlayCard 的示範場景是作品本身的畫面（像截圖），保留原專案的配色與圓角，用 `/* taste:art` 標記，檢查腳本跳過。

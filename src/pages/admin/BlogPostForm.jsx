@@ -11,6 +11,7 @@ import { uploadImage, deleteImageByUrl } from "../../lib/uploadImage";
 import FigmaImportModal from "../../components/admin/FigmaImportModal";
 import AIAssistantBar from "../../components/admin/AIAssistantBar";
 import styles from "./BlogPostForm.module.css";
+import Icon from "../../components/Icon/Icon";
 
 const AUTO_SAVE_MS = 30 * 60 * 1000;
 
@@ -40,7 +41,7 @@ function TagsInput({ tags, onChange }) {
       {tags.map((tag) => (
         <span key={tag} className={styles.tagPill}>
           {tag}
-          <button type="button" onClick={() => remove(tag)} aria-label={`Remove ${tag}`}>×</button>
+          <button type="button" onClick={() => remove(tag)} aria-label={`Remove ${tag}`}><Icon name="close" /></button>
         </span>
       ))}
       <input
@@ -240,7 +241,7 @@ export default function BlogPostForm() {
       {/* ── Top bar ── */}
       <header className={styles.topBar}>
         <button type="button" onClick={() => navigate("/admin/blog")} className={styles.btnBack}>
-          ← Blog
+          <Icon name="arrow-left" /> Blog
         </button>
         <span className={styles.topBarTitle}>
           {form.title || (id ? "Edit Post" : "New Post")}
@@ -251,7 +252,7 @@ export default function BlogPostForm() {
           onClick={() => setShowSettings(s => !s)}
           className={`${styles.btnSettings}${showSettings ? ` ${styles.btnSettingsActive}` : ""}`}
         >
-          ⚙ Settings
+          <Icon name="settings" /> Settings
         </button>
         <button
           type="button"
@@ -371,8 +372,8 @@ export default function BlogPostForm() {
             onChange={handleImageFile}
           />
           <span className={styles.divider} />
-          <button type="button" onClick={() => setShowFigmaModal(true)} style={{ color: "#0d99ff", fontWeight: 500 }}>
-            🎨 Figma 匯入
+          <button type="button" onClick={() => setShowFigmaModal(true)}>
+            <Icon name="import" /> Figma 匯入
           </button>
         </div>
       )}

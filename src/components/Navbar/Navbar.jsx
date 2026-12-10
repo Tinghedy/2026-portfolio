@@ -9,27 +9,37 @@ const navLinks = [
   { to: "/blog", label: "Blog" },
   { to: "/notes", label: "Notes" },
   { to: "/portfolio", label: "Resume" },
-  { to: "/admin", label: "Admin", isBtn: true },
+  { to: "/admin", label: "Admin" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
+  const bgRef = useRef(null);
   const innerRef = useRef(null);
   const logoRef = useRef(null);
 
-  // 往下捲過一點點：整條變矮、logo 縮小、底色淡入（底色在 .scrolled 的 CSS）。
-  // 捲回最上面就倒著播回原樣。
+  // 往下捲過一點點：整條變矮、logo 縮小、底色淡入；捲回最上面就倒著播。
+  // 只動 transform / opacity（CHAIN_TASTE #27）：底色是一層獨立的 .bg，
+  // 用 scaleY 收矮；內容往上移 SHRINK px，看起來就是上下留白變少。
   useEffect(() => {
     const m = getMotion();
     const reduced = prefersReducedMotion();
+    const SHRINK = 8; // 上下留白各少 8px：16 → 8
     const tl = gsap.timeline({
       paused: true,
       defaults: { duration: reduced ? 0 : m.duration.focus, ease: m.ease.focus },
     });
-    tl.to(innerRef.current, { paddingTop: 8, paddingBottom: 8 }, 0)
+    tl.to(bgRef.current, {
+      autoAlpha: 1,
+      scaleY: () => {
+        const h = innerRef.current.offsetHeight;
+        return (h - SHRINK * 2) / h;
+      },
+      transformOrigin: "top center",
+    }, 0)
+      .to(innerRef.current, { y: -SHRINK }, 0)
       .to(logoRef.current, { scale: 0.8, transformOrigin: "left center" }, 0);
 
     // 直接聽 window 捲動：Navbar 比 ScrollSmoother 早建立，ScrollTrigger 在這裡收不到
@@ -38,7 +48,6 @@ export default function Navbar() {
       const next = window.scrollY > 40;
       if (next === on) return;
       on = next;
-      setScrolled(next);
       if (next) tl.play();
       else tl.reverse();
     };
@@ -73,7 +82,8 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
+    <header className={styles.navbar}>
+      <span ref={bgRef} className={styles.bg} aria-hidden="true" />
       <nav ref={innerRef} className={styles.inner}>
         <NavLink ref={logoRef} to="/" className={styles.logo} end>
           YT
@@ -81,15 +91,14 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className={styles.links}>
-          {navLinks.map(({ to, label, end, isBtn }) => (
+          {navLinks.map(({ to, label, end }) => (
             <li key={to}>
               <NavLink
                 to={to}
                 end={end}
-                className={({ isActive }) => {
-                  const baseClass = isBtn ? styles.loginBtn : styles.link;
-                  return isActive ? `${baseClass} ${styles.active}` : baseClass;
-                }}
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
               >
                 {label}
               </NavLink>

@@ -1,6 +1,10 @@
 /* MetroSense 主頁雙模式互動圖 — 色彩與尺寸取自 Figma node 4047:4049
    (frame 1440 wide). Every size is in --u = 1 Figma px at the current width. */
 
+/* taste:art — everything below reproduces the project's own app design
+   (its colours, radii, type and motion), like a screenshot. It is case
+   content, not site UI, so CHAIN_TASTE counts it as an art element (#3)
+   and scripts/taste-check.mjs skips it. Site UI goes above this line. */
 .board {
   --metro-bg: #e7f0f6;
   --metro-work: #4c90bd;
@@ -10,7 +14,6 @@
 
   container-type: inline-size;
   background: var(--metro-bg);
-  border: 1px solid var(--color-border-subtle);
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
