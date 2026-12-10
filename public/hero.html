@@ -316,9 +316,19 @@ function startGame(staticOnly){
     step();
   }
   function lock(){
-    cur.sh.forEach(([dx,dy],i)=>{ const r=cur.y+dy; (grid[r] = grid[r]||[])[cur.x+dx] = cur.els[i]; });
+    const rows = new Set();
+    cur.sh.forEach(([dx,dy],i)=>{ const r=cur.y+dy; rows.add(r); (grid[r] = grid[r]||[])[cur.x+dx] = cur.els[i]; });
     cur = null; count++;
-    // 不逐行消，堆滿到頂才整片消除（spawn 時檢測）
+    // 排滿一列就消行：由上往下處理（先消高的列，下面的列號才不會跟著變）。
+    // 堆到頂、放不下時才整片消除（spawn 時檢測）。
+    const full = [...rows].filter(r => (grid[r]||[]).filter(Boolean).length === COLS).sort((a,b)=>b-a);
+    if(!full.length) return;
+    busy = true;
+    const step = ()=>{
+      if(!full.length){ busy = false; return; }
+      clearRow(full.shift(), ()=>wait(40, step));
+    };
+    step();
   }
   function tick(){
     if(stopped) return;
