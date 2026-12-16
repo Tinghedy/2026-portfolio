@@ -54,7 +54,12 @@ export const WithCover = {
     await expect(canvas.getByRole("heading", { name: "MetroSense 捷境" })).toBeVisible();
     await expect(canvas.getByText("2025")).toBeVisible();
     await expect(canvas.getByText("台北捷運 · UI/UX")).toBeVisible();
-    await expect(card).not.toHaveAttribute("data-active");
+    // The test browser's real mouse stays where the previous story left it.
+    // If that spot is inside this card, Chromium fires pointerenter when the
+    // card renders under it and the card starts out active. Move the pointer
+    // off the card first, so this checks the resting state.
+    await userEvent.unhover(card);
+    await waitFor(() => expect(card).not.toHaveAttribute("data-active"));
   },
   args: {
     work: {
