@@ -1,5 +1,10 @@
 {
+  "buildCommand": "npm run build && npm run build-storybook -- -o dist/storybook --quiet",
+  "redirects": [
+    { "source": "/storybook", "destination": "/storybook/", "permanent": false }
+  ],
   "rewrites": [
+    { "source": "/storybook/", "destination": "/storybook/index.html" },
     {
       "source": "/(.*)",
       "destination": "/"

@@ -24,6 +24,15 @@ export default defineConfig([globalIgnores(['dist']), {
     },
   },
   rules: {
-    'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    // Capitalised args too: Storybook decorators take `Story` and use it as <Story />
+    'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
   },
+}, {
+  // Files that run in Node (Vercel functions, config, local MCP server)
+  files: ['api/**/*.js', 'vite.config.js', 'figma-mcp-server.js'],
+  languageOptions: { globals: { ...globals.node } },
+}, {
+  // Storybook-only helpers: Fast Refresh boundaries don't matter here
+  files: ['src/foundations/**'],
+  rules: { 'react-refresh/only-export-components': 'off' },
 }, ...storybook.configs["flat/recommended"]])

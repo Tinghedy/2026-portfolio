@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import styles from "./BlogDashboard.module.css";
+import Icon from "../../components/Icon/Icon";
 
 // ── Confirm dialog ───────────────────────────────────────────────────────────
 
@@ -65,7 +66,7 @@ export default function BlogDashboard() {
             aria-haspopup="listbox"
             aria-expanded={showDropdown}
           >
-            Blog <span className={styles.dropdownCaret}>▾</span>
+            Blog <span className={styles.dropdownCaret}><Icon name="chevron-down" /></span>
           </button>
           {showDropdown && (
             <>

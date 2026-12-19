@@ -1,0 +1,80 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+<p style={{ font: "var(--type-label)", letterSpacing: "var(--type-label-tracking)", textTransform: "uppercase", color: "var(--color-text-secondary)", margin: 0 }}>
+  Design system · Style C
+</p>
+
+# Light Grey × Blue
+
+Hedy Liang 作品集網站的設計系統。淺灰底、單一主色，矩形代表「注意力在這裡」。這份 Storybook 是**活的規格**：顏色、字級、元件全部直接讀網站正在用的程式碼，不是另外畫的示意圖。
+
+| 項目 | 在哪裡 |
+|---|---|
+| **設計來源** | Figma「2026_Portfolio」→ 頁面「01 Design system」→ frame「C — Light Grey × Blue（定案）」。每個 story 的 **Design** 分頁直接嵌入對應的 Figma 畫面。 |
+| **Token** | `public/tokens.css` 是唯一來源。網站、首頁開場動畫、GSAP 動態都讀它；改一個值，CSS 和 JS 一起變。 |
+| **完整文件** | `docs/design-system.md`（規格）、`docs/design-guidelines-draft.md`（決策紀錄，規則編號如 C3、T5 出自這裡）。 |
+
+---
+
+## 四條規則
+
+實作時遇到沒規定的情況，用這四條判斷。
+
+1. **矩形 = 注意力在這裡。** 首頁的方塊、作品卡片的對焦框、導覽列的目前頁、按鈕是同一個視覺語言。不拿矩形框當純裝飾。
+2. **主色只給「現在在哪／可以互動」。** `--color-accent` 用在目前位置、可互動元素、鍵盤焦點框。一個畫面最多兩三塊，靜態內容一律灰階。
+3. **直角、無陰影、對齊 8px 方格。** 圓角一律 `--radius-none`，用細線分層而不是陰影。首頁背景漸層是唯一例外。
+4. **模糊只用在圖上。** 文字永遠清楚；模糊是「失焦」，只屬於影像。
+
+---
+
+## Token 三層
+
+元件 CSS **只能用第 2、3 層**。
+
+| 層 | 例子 | 誰用 |
+|---|---|---|
+| **1 · Primitive** 原始值 | `--color-primitive-neutral-500`、`--text-lg` | 只給語意層引用 |
+| **2 · Semantic** 用途 | `--color-text-secondary`、`--type-title` | 元件 |
+| **3 · Component** 元件專用 | `--tooltip-font`、`--article-h2-font` | 單一元件；改某元件的字只改這一行 |
+
+文字一律從「文字角色」選：
+
+```css
+font: var(--type-title);
+letter-spacing: var(--type-title-tracking);
+```
+
+動態也一樣，不在元件裡寫 `0.3s ease`：CSS 用 `var(--duration-*) var(--ease-*)`，GSAP 用 `getMotion()`（`src/motion/tokens.js`）。
+
+---
+
+## 怎麼看這份 Storybook
+
+- [**Foundations**](?path=/docs/foundations-tokens--docs) — 色彩、間距、版面、圓角、動態、字體。直接解析 `tokens.css`，每列顯示「指向誰 → 實際值」，點一下複製 `var(--token)`。
+- **Components** — 全站共用元件：Label、WorkCard、BlogCard、Navbar、Lightbox、ZoomViewer、CursorTooltip、CoverTag、HoverPlayCard。
+- **Case Study** — 只出現在作品內頁的元件：程式繪製的封面、案例側欄、MetroSense 互動插圖。MetroSense 的插圖是作品內容，保留該專案自己的品牌色與字體，就像圖片一樣。
+
+工具列的 **Viewport** 有網站實際的斷點：375（手機）、639／640、768、1024、1440、1600（頁框）。
+
+---
+
+## 品質門檻
+
+每個 story 同時也是一個測試，`npx vitest --project storybook` 會全部跑過（CI 也會）：
+
+- **能畫出來**：每個 story 都要能正常 render。
+- **互動測試**（`play`）：模擬點擊、鍵盤、hover，檢查結果，例如作品卡片 Tab 進來要對焦、Lightbox 要能關、目錄要跟著捲動位置走。在 story 的 **Interactions** 分頁可以一步一步重播。
+- **無障礙**：每個 story 跑 axe 檢查，**違規就失敗**。對比 ≥ 4.5:1、鍵盤可操作、ARIA 正確。真的需要例外時，在該 story 用 `parameters.a11y.context.exclude` 縮小範圍並寫明原因。
+
+---
+
+## 新增元件的檢查清單
+
+1. 樣式只用 semantic／component token；需要新值時先在 `tokens.css` 加 token、在 `docs/design-system.md` 補文件。
+2. 在元件旁邊加 `Component.stories.jsx`，`tags: ["autodocs"]`，`docs.description.component` 用一段話說明用途與規則。
+3. 每個 prop 寫 `argTypes`：說明、預設值、合適的 control。
+4. 每個狀態一個 story：Default、Hover、Focus、空值、長文字、錯誤……對應 Figma 的 variant。
+5. 互動行為寫 `play` 測試；跑 `npx vitest --project storybook` 確認無障礙檢查通過。
+6. Figma 有對應畫面的話，加 `parameters.design: figmaDesign("節點 id")`（`src/foundations/figmaDesign.js`）。

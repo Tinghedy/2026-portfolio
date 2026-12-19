@@ -2,19 +2,19 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--color-backdrop);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 500;
-  padding: 1rem;
+  padding: 16px;
 }
 
 /* ── Modal ── */
 .modal {
-  background: #f5f5f5;
-  border-radius: 10px;
-  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.28);
+  background: var(--color-bg-raised);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-float);
   display: flex;
   flex-direction: column;
   width: min(96vw, 900px);
@@ -26,10 +26,10 @@
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  background: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--color-bg-surface);
+  border-bottom: 0;
   flex-shrink: 0;
   flex-wrap: wrap;
 }
@@ -37,14 +37,14 @@
 .toolGroup {
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 4px;
 }
 
 .sep {
   width: 1px;
   height: 22px;
-  background: #e0e0e0;
-  margin: 0 0.3rem;
+  background: var(--color-bg-surface-strong);
+  margin: 0 4px;
   flex-shrink: 0;
 }
 
@@ -52,39 +52,41 @@
 
 /* ── Tool buttons ── */
 .toolBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  background: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-none);
+  border: 0;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: var(--text-base);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
+  background: none;
 }
-.toolBtn:hover { background: #f0f0f0; }
-.toolActive { background: #e8e8e8 !important; border-color: #ccc !important; }
+.toolBtn:hover { background: var(--color-bg-surface-strong); }
+.toolActive { background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
 
 /* ── Color swatches ── */
 .colorBtn {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid transparent;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  border: 0;
   cursor: pointer;
-  transition: transform 0.1s, border-color 0.1s;
+  transition: transform var(--duration-step) var(--ease-focus);
   flex-shrink: 0;
+  background: none;
 }
 .colorBtn:hover { transform: scale(1.18); }
-.colorActive { border-color: #111 !important; transform: scale(1.12); }
+.colorActive { transform: scale(1.12); box-shadow: 0 0 0 2px var(--color-bg-raised), 0 0 0 4px var(--color-accent); }  /* selected ring */
 
 .colorPicker {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid #ccc;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-round);
+  border: 0;
   padding: 0;
   cursor: pointer;
   overflow: hidden;
@@ -92,42 +94,42 @@
   flex-shrink: 0;
 }
 .colorPicker::-webkit-color-swatch-wrapper { padding: 0; }
-.colorPicker::-webkit-color-swatch { border: none; border-radius: 50%; }
+.colorPicker::-webkit-color-swatch { border: none; border-radius: var(--radius-round); }
 
 /* ── Size buttons ── */
 .sizeBtn {
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  background: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-none);
+  border: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
+  background: none;
 }
-.sizeBtn:hover { background: #f0f0f0; }
+.sizeBtn:hover { background: var(--color-bg-surface-strong); }
 
 .sizeDot {
-  border-radius: 50%;
-  background: #333;
+  border-radius: var(--radius-round);
+  background: var(--color-text-primary);
   display: block;
   flex-shrink: 0;
 }
 
 /* ── Clear button ── */
 .btnClear {
-  padding: 0.35rem 0.8rem;
-  font-size: 0.83rem;
+  padding: 4px 12px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  background: none;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 0;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: background 0.12s;
+  background: var(--color-bg-surface-strong);
 }
-.btnClear:hover { background: #f0f0f0; }
+.btnClear:hover { background: var(--color-bg-surface-strong);
+  background: var(--color-bg-surface);
+}
 
 /* ── Canvas ── */
 .canvas {
@@ -135,7 +137,7 @@
   width: 100%;
   display: block;
   touch-action: none;
-  background: #fff;
+  background: var(--color-bg-surface);
   min-height: 0;
   object-fit: contain;
 }
@@ -144,35 +146,36 @@
 .footer {
   display: flex;
   justify-content: flex-end;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  background: #fff;
-  border-top: 1px solid #e5e5e5;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-bg-surface);
+  border-top: 0;
   flex-shrink: 0;
 }
 
 .btnCancel {
-  padding: 0.5rem 1.1rem;
-  font-size: 0.88rem;
+  padding: 8px 16px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  background: none;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: 0;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: background 0.12s;
+  background: var(--color-bg-surface-strong);
 }
-.btnCancel:hover { background: #f0f0f0; }
+.btnCancel:hover { background: var(--color-bg-surface-strong);
+  background: var(--color-bg-surface);
+}
 
 .btnInsert {
-  padding: 0.5rem 1.25rem;
-  font-size: 0.88rem;
+  padding: 8px 20px;
+  font-size: var(--text-sm);
   font-family: inherit;
-  font-weight: 600;
-  background: #111;
-  color: #fff;
+  font-weight: var(--weight-semibold);
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius-none);
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--duration-base) var(--ease-focus);
 }
 .btnInsert:hover { opacity: 0.75; }

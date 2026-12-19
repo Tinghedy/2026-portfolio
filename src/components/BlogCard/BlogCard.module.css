@@ -1,0 +1,55 @@
+/* Blog card — text only, no cover. Square, no frame, no shadow (#17).
+   Hover steps the surface one level (same means as every other group).
+   Date and tags are <Label> (P2). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  text-decoration: none;
+  color: inherit;
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-none);
+}
+
+.card:hover {
+  background: var(--color-bg-surface-strong);
+}
+
+/* tags sit one step above the card; on hover the card reaches that step,
+   so they step once more to stay visible */
+.card:hover :global(li) {
+  background: var(--color-bg-page);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: var(--spacing-xs);
+}
+
+.title {
+  font: var(--type-ui-strong);
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.summary {
+  font: var(--type-caption);
+  color: var(--color-text-secondary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}

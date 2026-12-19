@@ -11,6 +11,7 @@ import DrawingCanvas from "../../components/DrawingCanvas/DrawingCanvas";
 import FigmaImportModal from "../../components/admin/FigmaImportModal";
 import AIAssistantBar from "../../components/admin/AIAssistantBar";
 import styles from "./BlogPostForm.module.css";
+import Icon from "../../components/Icon/Icon";
 
 const AUTO_SAVE_MS = 30 * 60 * 1000;
 
@@ -200,7 +201,7 @@ export default function NoteForm() {
       {/* ── Top bar ── */}
       <header className={styles.topBar}>
         <button type="button" onClick={() => navigate("/admin/notes")} className={styles.btnBack}>
-          ← Notes
+          <Icon name="arrow-left" /> Notes
         </button>
         <span className={styles.topBarTitle}>
           {form.title || (id ? "Edit Note" : "New Note")}
@@ -211,7 +212,7 @@ export default function NoteForm() {
           onClick={() => setShowSettings(s => !s)}
           className={`${styles.btnSettings}${showSettings ? ` ${styles.btnSettingsActive}` : ""}`}
         >
-          ⚙ Settings
+          <Icon name="settings" /> Settings
         </button>
         <button
           type="button"
@@ -276,11 +277,11 @@ export default function NoteForm() {
           <input ref={fileInputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleImageFile} />
           <span className={styles.divider} />
           <button type="button" onClick={() => setShowDrawing(true)} disabled={uploading}>
-            ✏ Draw
+            <Icon name="pencil" /> Draw
           </button>
           <span className={styles.divider} />
-          <button type="button" onClick={() => setShowFigmaModal(true)} style={{ color: "#0d99ff", fontWeight: 500 }}>
-            🎨 Figma 匯入
+          <button type="button" onClick={() => setShowFigmaModal(true)}>
+            <Icon name="import" /> Figma 匯入
           </button>
         </div>
       )}

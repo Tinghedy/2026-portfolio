@@ -12,6 +12,10 @@
   z-index: 2;
 }
 
+/* taste:art — everything below is the card's demo scene (a typed
+   prompt turning into blocks), drawn art like a cover image. It is case
+   content, not site UI, so CHAIN_TASTE counts it as an art element (#3)
+   and scripts/taste-check.mjs skips it. Site UI goes above this line. */
 .panel {
   visibility: hidden;                  /* timeline reveals it */
   display: flex;
@@ -19,8 +23,8 @@
   gap: 0.6em;
   padding: 0.75em;
   background: var(--color-bg-page);
-  border: 1px solid var(--color-border-hairline);
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-float);     /* floats over the cover (#17) */
 }
 
 .input {
@@ -40,7 +44,7 @@
   display: inline-block;
   width: 2px;
   height: 1.1em;
-  margin-left: 2px;
+  margin-left: var(--spacing-xs);
   background: var(--color-accent);
   animation: blink calc(var(--duration-focus) * 2) steps(1, end) infinite;
 }

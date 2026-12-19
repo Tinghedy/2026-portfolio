@@ -42,8 +42,9 @@ export default function MetroHomeModes() {
             onClick={() => setMode(travel ? "work" : "travel")}
           >
             <span className={styles.knob} aria-hidden="true" />
-            <span className={`${styles.option} ${styles.optionWork}`}>工作</span>
-            <span className={`${styles.option} ${styles.optionTravel}`}>旅遊</span>
+            {/* data-dimmed: the mode that is off is faded on purpose (story excludes it from the contrast check) */}
+            <span className={`${styles.option} ${styles.optionWork}`} data-dimmed={mode !== "work" || undefined}>工作</span>
+            <span className={`${styles.option} ${styles.optionTravel}`} data-dimmed={mode !== "travel" || undefined}>旅遊</span>
           </button>
           <p className={styles.hint}>點開關或手機切換模式</p>
         </div>
@@ -56,6 +57,7 @@ export default function MetroHomeModes() {
               className={styles.col}
               aria-pressed={mode === m.id}
               data-active={mode === m.id || undefined}
+              data-dimmed={mode !== m.id || undefined}
               onClick={() => setMode(m.id)}
             >
               <img

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Mono&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A0A0C; --graphite:#4A4F55; --fog:#EEF1F3; --mist:#D5DBE0; --steel:#AEB6BD; --ice:#CFE3F2;
@@ -82,7 +82,7 @@ button:hover{background:var(--graphite);color:var(--fog);border-color:var(--grap
 
 .label{position:absolute;left:0;right:1.1vw;top:70%;overflow:hidden;
   transition:left var(--duration-focus) var(--ease-focus),opacity var(--duration-base) var(--ease-focus)}
-.label b{display:block;font:600 clamp(12px,1.2vw,19px)/1.2 var(--sans);white-space:nowrap;
+.label b{display:block;font:700 clamp(12px,1.2vw,19px)/1.2 var(--mono);white-space:nowrap;  /* mono like the line below (T2) */
   transform:translateX(-106%);transition:transform var(--duration-focus) var(--ease-focus) var(--ld)}
 .label small{display:block;margin-top:11px;font:clamp(9px,.75vw,12px)/1.5 var(--mono);
   color:var(--graphite);text-transform:uppercase;letter-spacing:.04em;
@@ -222,9 +222,6 @@ const TYPES = [
   [[[0,0],[1,0],[1,1],[2,1]], [[1,0],[1,1],[0,1],[0,2]]],                                   // S
   [[[1,0],[2,0],[0,1],[1,1]], [[0,0],[0,1],[1,1],[1,2]]]                                    // Z
 ];
-const O_ = TYPES[1][0], T_DOWN = TYPES[2][1];
-// 往下的箭頭，用四塊方塊拼成（由下往上落）：x 是相對於箭頭左緣的欄
-const ARROW = [{sh:O_,x:2},{sh:T_DOWN,x:0},{sh:T_DOWN,x:3},{sh:O_,x:2}];
 let game = null;
 
 function startGame(staticOnly){
@@ -238,7 +235,8 @@ function startGame(staticOnly){
   const grid = [];                       // grid[row][col] = 元素
   const filled = (r,c)=> !!(grid[r] && grid[r][c]);
   let cur = null, stopped = false, paused = false, busy = false;
-  let mode = 'pattern', queue = ARROW.slice(), count = 0;
+  let count = 0;
+  const mode = 'free';
   let lastInput = -1e9, cursorCol = null;
   const tids = [];
   const wait = (ms,fn)=>tids.push(setTimeout(()=>{ if(!stopped) fn(); }, ms));
@@ -274,10 +272,8 @@ function startGame(staticOnly){
     return top;
   }
   function spawn(){
-    let sh, x, rots = null, ri = 0;
-    if(mode==='pattern'){
-      const p = queue.shift(); sh = p.sh; x = Math.floor(COLS/2)-3 + p.x;
-    } else {
+    let sh, x, rots, ri = 0;
+    {
       rots = TYPES[Math.floor(Math.random()*TYPES.length)];
       if(userActive() && cursorCol!==null){
         ri = Math.floor(Math.random()*rots.length);
@@ -285,11 +281,11 @@ function startGame(staticOnly){
         x = Math.min(COLS-width(sh), Math.max(0, cursorCol-Math.floor(width(sh)/2)));
       } else {
         const b = best(rots);
-        if(!b){ return wipe(()=>{ mode='pattern'; queue=ARROW.slice(); }); }
+        if(!b) return wipe(()=>{});
         sh = b.sh; x = b.x; ri = rots.indexOf(sh);
       }
     }
-    if(!fits(sh,x,SPAWN)) return wipe(()=>{ mode='pattern'; queue=ARROW.slice(); });
+    if(!fits(sh,x,SPAWN)) return wipe(()=>{});
     cur = {sh, x, y:SPAWN, els:sh.map(mk), rots, ri};
     cur.els.forEach(e=>{ e.style.transition='none'; });
     draw();
@@ -320,22 +316,19 @@ function startGame(staticOnly){
     step();
   }
   function lock(){
-    cur.sh.forEach(([dx,dy],i)=>{ const r=cur.y+dy; (grid[r] = grid[r]||[])[cur.x+dx] = cur.els[i]; });
+    const rows = new Set();
+    cur.sh.forEach(([dx,dy],i)=>{ const r=cur.y+dy; rows.add(r); (grid[r] = grid[r]||[])[cur.x+dx] = cur.els[i]; });
     cur = null; count++;
+    // 排滿一列就消行：由上往下處理（先消高的列，下面的列號才不會跟著變）。
+    // 堆到頂、放不下時才整片消除（spawn 時檢測）。
+    const full = [...rows].filter(r => (grid[r]||[]).filter(Boolean).length === COLS).sort((a,b)=>b-a);
+    if(!full.length) return;
     busy = true;
-    const next = ()=>{
-      // 不逐行消，堆滿到頂才整片消除（spawn 時檢測）
-      if(mode==='pattern' && !queue.length){
-        // 箭頭排好：閃兩下、停一下，再整片消掉開始自由落下
-        phase.textContent = '往下捲看作品';
-        const all = [...box.querySelectorAll('.blk')];
-        [300,600,900,1200].forEach((t,i)=>wait(t, ()=>all.forEach(e=>e.classList.toggle('dim', i%2===0))));
-        if(staticOnly){ busy = true; return; }
-        return wait(3200, ()=>wipe(()=>{ mode='free'; phase.textContent='移動游標選位置，點一下旋轉'; }));
-      }
-      busy = false;
+    const step = ()=>{
+      if(!full.length){ busy = false; return; }
+      clearRow(full.shift(), ()=>wait(40, step));
     };
-    next();
+    step();
   }
   function tick(){
     if(stopped) return;
@@ -344,7 +337,7 @@ function startGame(staticOnly){
       else if(fits(cur.sh,cur.x,cur.y-1)){ cur.y--; draw(); }
       else lock();
     }
-    tids.push(setTimeout(tick, userActive() ? 170 : 60));
+    tids.push(setTimeout(tick, userActive() ? 250 : 120));
   }
 
   // 互動：只用游標和點擊，不碰鍵盤和捲動
@@ -367,12 +360,9 @@ function startGame(staticOnly){
   const io = new IntersectionObserver(es=>{ paused = !es[0].isIntersecting || document.hidden; });
   io.observe(hero);
 
-  if(staticOnly){
-    // 減少動態：只擺出靜止的箭頭
-    ARROW.forEach(p=>{ const x=Math.floor(COLS/2)-3+p.x, y=landing(p.sh,x,SPAWN);
-      p.sh.forEach(([dx,dy])=>{ const el=mk(); (grid[y+dy]=grid[y+dy]||[])[x+dx]=el; place(el,y+dy,x+dx); }); });
-    phase.textContent = '往下捲看作品';
-  } else tick();
+  // 開場結束直接進遊戲；減少動態時不跑方塊
+  if(staticOnly) phase.textContent = '往下捲看作品';
+  else { phase.textContent = '移動游標選位置，點一下旋轉'; tick(); }
 
   return { stop(){ stopped = true; tids.forEach(clearTimeout); ctl.abort(); io.disconnect(); ro.disconnect(); } };
 }

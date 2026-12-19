@@ -5,11 +5,13 @@ import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import { ResizableImage as Image } from "../../lib/ResizableImage";
 import Placeholder from "@tiptap/extension-placeholder";
+import Highlight from "@tiptap/extension-highlight";
 import { supabase } from "../../lib/supabase";
-import { uploadImage, uploadMedia, deleteImageByUrl } from "../../lib/uploadImage";
+import { uploadImage, deleteImageByUrl } from "../../lib/uploadImage";
 import FigmaImportModal from "../../components/admin/FigmaImportModal";
 import AIAssistantBar from "../../components/admin/AIAssistantBar";
 import styles from "./BlogPostForm.module.css";
+import Icon from "../../components/Icon/Icon";
 
 const AUTO_SAVE_MS = 30 * 60 * 1000;
 
@@ -39,7 +41,7 @@ function TagsInput({ tags, onChange }) {
       {tags.map((tag) => (
         <span key={tag} className={styles.tagPill}>
           {tag}
-          <button type="button" onClick={() => remove(tag)} aria-label={`Remove ${tag}`}>×</button>
+          <button type="button" onClick={() => remove(tag)} aria-label={`Remove ${tag}`}><Icon name="close" /></button>
         </span>
       ))}
       <input
@@ -59,13 +61,10 @@ export default function BlogPostForm() {
   const navigate = useNavigate();
   const slugTouched = useRef(false);
   const fileInputRef = useRef(null);
-  const coverInputRef = useRef(null);
   const savedIdRef = useRef(id ?? null);
   const today = new Date().toISOString().slice(0, 10);
 
   const [form, setForm] = useState({ title: "", slug: "", date: today, summary: "", content: "", tags: [] });
-  const [coverFile, setCoverFile] = useState(null);
-  const [coverPreview, setCoverPreview] = useState("");
   const formRef = useRef(form);
   useEffect(() => { formRef.current = form; }, [form]);
 
@@ -106,7 +105,6 @@ export default function BlogPostForm() {
         };
         setForm(loaded);
         formRef.current = loaded;
-        setCoverPreview(data.cover_image ?? "");
         setInitialContent(data.content ?? "");
         setEditorReady(true);
       });
@@ -118,6 +116,8 @@ export default function BlogPostForm() {
       Link.configure({ openOnClick: false }),
       Image.configure({ inline: false, allowBase64: false }),
       Placeholder.configure({ placeholder: "Start writing…" }),
+      // Keeps the author highlights (<mark>) set on the public post page.
+      Highlight,
     ],
     content: "",
     onUpdate: ({ editor }) => {
@@ -144,9 +144,6 @@ export default function BlogPostForm() {
     setSaveStatus("saving");
     setError("");
 
-    let coverUrl = coverPreview;
-    if (coverFile) coverUrl = await uploadMedia(coverFile, "blog-covers/");
-
     const payload = {
       title: f.title,
       slug: f.slug || toSlug(f.title),
@@ -154,7 +151,6 @@ export default function BlogPostForm() {
       summary: f.summary,
       content: f.content,
       tags: f.tags,
-      cover_image: coverUrl,
     };
 
     try {
@@ -174,7 +170,7 @@ export default function BlogPostForm() {
     } finally {
       setSaving(false);
     }
-  }, [coverFile, coverPreview, navigate]);
+  }, [navigate]);
 
   // Auto-save every 30 minutes
   useEffect(() => {
@@ -245,7 +241,7 @@ export default function BlogPostForm() {
       {/* ── Top bar ── */}
       <header className={styles.topBar}>
         <button type="button" onClick={() => navigate("/admin/blog")} className={styles.btnBack}>
-          ← Blog
+          <Icon name="arrow-left" /> Blog
         </button>
         <span className={styles.topBarTitle}>
           {form.title || (id ? "Edit Post" : "New Post")}
@@ -256,7 +252,7 @@ export default function BlogPostForm() {
           onClick={() => setShowSettings(s => !s)}
           className={`${styles.btnSettings}${showSettings ? ` ${styles.btnSettingsActive}` : ""}`}
         >
-          ⚙ Settings
+          <Icon name="settings" /> Settings
         </button>
         <button
           type="button"
@@ -376,8 +372,8 @@ export default function BlogPostForm() {
             onChange={handleImageFile}
           />
           <span className={styles.divider} />
-          <button type="button" onClick={() => setShowFigmaModal(true)} style={{ color: "#0d99ff", fontWeight: 500 }}>
-            🎨 Figma 匯入
+          <button type="button" onClick={() => setShowFigmaModal(true)}>
+            <Icon name="import" /> Figma 匯入
           </button>
         </div>
       )}
@@ -411,48 +407,6 @@ export default function BlogPostForm() {
           />
 
           {error && <p className={styles.error}>{error}</p>}
-
-          {/* Cover image / video zone */}
-          <div
-            className={styles.coverZone}
-            onClick={() => coverInputRef.current?.click()}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && coverInputRef.current?.click()}
-            aria-label="Upload cover image or video"
-          >
-            {coverPreview ? (
-              <>
-                {coverFile?.type?.startsWith("video/") || /\.(mp4|webm|mov|ogg)(\?.*)?$/i.test(coverPreview) ? (
-                  <video src={coverPreview} className={styles.coverZoneImg} muted loop playsInline autoPlay />
-                ) : (
-                  <img src={coverPreview} alt="Cover" className={styles.coverZoneImg} />
-                )}
-                <div className={styles.coverZoneOverlay}>
-                  <span>點擊更換封面</span>
-                  <button
-                    type="button"
-                    className={styles.coverZoneRemove}
-                    onClick={(e) => { e.stopPropagation(); setCoverFile(null); setCoverPreview(""); }}
-                  >
-                    移除
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className={styles.coverZonePlaceholder}>
-                <span className={styles.coverZoneIcon}>＋</span>
-                <span>新增封面圖片 / 影片</span>
-              </div>
-            )}
-          </div>
-          <input
-            ref={coverInputRef}
-            type="file"
-            accept="image/*,video/*"
-            style={{ display: "none" }}
-            onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCoverFile(f); setCoverPreview(URL.createObjectURL(f)); } e.target.value = ""; }}
-          />
 
           <input
             type="text"

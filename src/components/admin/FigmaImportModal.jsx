@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { parseFigmaUrl, getFigmaImages, getFigmaNodes, getFigmaFile } from "../../lib/figma";
 import styles from "./FigmaImportModal.module.css";
+import Icon from "../Icon/Icon";
 
 export default function FigmaImportModal({ isOpen, onClose, onImportImages }) {
   const [urlInput, setUrlInput] = useState("");
@@ -115,7 +116,7 @@ export default function FigmaImportModal({ isOpen, onClose, onImportImages }) {
             </svg>
             從 Figma 匯入設計圖
           </h3>
-          <button className={styles.closeBtn} onClick={onClose}>×</button>
+          <button className={styles.closeBtn} onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button>
         </div>
 
         <div className={styles.body}>
@@ -157,7 +158,7 @@ export default function FigmaImportModal({ isOpen, onClose, onImportImages }) {
                       className={`${styles.imageCard} ${isSelected ? styles.selected : ""}`}
                       onClick={() => toggleSelect(item.id)}
                     >
-                      {isSelected && <span className={styles.checkBadge}>✓</span>}
+                      {isSelected && <span className={styles.checkBadge}><Icon name="check" /></span>}
                       <img src={item.url} alt={item.name} />
                       <div className={styles.imageLabel} title={item.name}>
                         {item.name}

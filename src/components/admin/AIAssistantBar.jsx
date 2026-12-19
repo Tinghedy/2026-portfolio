@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { generateOutline, polishContent, summarizeContent, generateTags } from "../../lib/gemini";
 import styles from "./AIAssistantBar.module.css";
+import Icon from "../Icon/Icon";
 
 export default function AIAssistantBar({
   title = "",
@@ -86,7 +87,7 @@ export default function AIAssistantBar({
   return (
     <div className={styles.bar}>
       <div className={styles.titleGroup}>
-        <span className={styles.sparkleIcon}>✨</span>
+        <span className={styles.sparkleIcon}><Icon name="sparkle" /></span>
         <span>Gemini AI 創作助手</span>
       </div>
 
@@ -98,7 +99,7 @@ export default function AIAssistantBar({
             onClick={handleOutline}
             disabled={Boolean(loadingAction)}
           >
-            {loadingAction === "outline" ? "大綱思考中..." : "📝 寫大綱"}
+            {loadingAction === "outline" ? "大綱思考中..." : <><Icon name="outline" /> 寫大綱</>}
           </button>
         )}
 
@@ -109,7 +110,7 @@ export default function AIAssistantBar({
             onClick={handlePolish}
             disabled={Boolean(loadingAction)}
           >
-            {loadingAction === "polish" ? "潤飾中..." : "🪄 潤飾內文"}
+            {loadingAction === "polish" ? "潤飾中..." : <><Icon name="wand" /> 潤飾內文</>}
           </button>
         )}
 
@@ -120,7 +121,7 @@ export default function AIAssistantBar({
             onClick={handleSummary}
             disabled={Boolean(loadingAction)}
           >
-            {loadingAction === "summary" ? "生成摘要中..." : "💡 產生摘要"}
+            {loadingAction === "summary" ? "生成摘要中..." : <><Icon name="bulb" /> 產生摘要</>}
           </button>
         )}
 
@@ -131,14 +132,14 @@ export default function AIAssistantBar({
             onClick={handleTags}
             disabled={Boolean(loadingAction)}
           >
-            {loadingAction === "tags" ? "提取標籤中..." : "🏷️ 自動標籤"}
+            {loadingAction === "tags" ? "提取標籤中..." : <><Icon name="tag" /> 自動標籤</>}
           </button>
         )}
       </div>
 
       {loadingAction && (
         <span className={styles.statusText}>
-          ⏳ Gemini 正在為您運算中...
+          <Icon name="hourglass" /> Gemini 正在為您運算中...
         </span>
       )}
 

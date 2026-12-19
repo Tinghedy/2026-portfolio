@@ -44,7 +44,7 @@ function ResizableImageView({ node, updateAttributes, selected }) {
         <img
           src={node.attrs.src}
           alt={node.attrs.alt ?? ""}
-          style={{ width: "100%", height: "auto", display: "block", borderRadius: 4 }}
+          style={{ width: "100%", height: "auto", display: "block", borderRadius: 0 }}
           draggable={false}
         />
 
